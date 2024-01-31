@@ -1,0 +1,18 @@
+/* Use the color palette extracted from the PNG file for styling */
+:root {
+  --black: #000000;
+  --olive-drab: #647249;
+  --purple-gray: #6a5870;
+  --pale-pink: #deafa1;
+  --terra-cotta: #db7859;
+  --champagne: #f4ecdc;
+}
+
+/* General App styling */
+.App {
+  font-family: 'Arial', sans-serif;
+  color: var(--black);
+  background-color: var(--champagne);
+}
+
+/* Other styles will be added here. Each component will have its own CSS module for scoped styling. */

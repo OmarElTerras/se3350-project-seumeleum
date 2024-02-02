@@ -14,6 +14,7 @@ function App() {
     <Router>
       <div className="App">
         <Routes>
+        <Route path="/newsletter" element={<NewsLetter />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/contact" element={<ContactForm />} />
           <Route path="/signup" element={<NewsletterSignup />} />

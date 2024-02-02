@@ -1,113 +1,191 @@
+@import "slick-carousel/slick/slick.css";
+@import "slick-carousel/slick/slick-theme.css";
+
+.slide-image {
+    width: 100%;
+    display: block;
+  }
+
+  .home-header {
+    display: flex;
+    align-items: center;
+    background-color: white;
+    padding: 0.5rem;
+  }
+  
+  .header-title {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #f4ecdc;
+    margin-left: 20px; /* Space between the logo and the title */
+    white-space: nowrap;
+    /* Add flex-grow to fill any available space after the title */
+    flex-grow: 1;
+  }
+  
+
+  .slider-container {
+    width: 100%;
+    height: 600px; /* Set the height of the slider */
+    overflow: hidden;
+  }
+  
+  .slide-image {
+    width: 100%;
+    height: 600px; /* Set the height of each image */
+    object-fit: cover; /* This will cover the area without stretching the image */
+  }
+
 :root {
     --black: #000000;
     --pale-pink: #deafa1;
     --champagne: #f4ecdc;
-  }
-  
-  .home {
+    --button-donate: #deafa1; /* For the Donate button */
+    --purple: #6a5870;
+    --pink: #deafa1;
+    --green: #647249;
+}
+
+.home {
     font-family: 'Roboto', sans-serif;
-  }
-  
-  .home-header {
+}
+
+.home-header {
     display: flex;
-    justify-content: space-between;
+    justify-content: flex-end; /* Align items to the right */
     align-items: center;
-    background-color: white; /* Top bar color changed to white */
-    padding: 1rem;
-  }
-  
-  .company-logo {
-    height: 75px; /* Increased logo size */
-  }
-  
-  .login-button-header {
+    background-color: #59475f;
+    padding: 0.5rem;
+    gap: 10px; /* Spacing between elements */
+}
+
+.company-logo {
+    margin-right: auto; /* Pushes everything else to the right */
+    height: 70px;
+
+}
+
+.login-button-header, .signup-button-header, .donate-button-header {
     padding: 10px 20px;
     font-size: 1.1rem;
-    background-color: #db7859;
-    color: var(--black);
-    border: none;
     cursor: pointer;
     font-family: 'Montserrat', sans-serif;
-  }
-  
-  .login-banner {
+    border: none; /* Removes border */
+    transition: background-color 0.3s ease; /* Smooth transition for hover */
+}
+
+.login-button-header, .signup-button-header {
+    background-color: #6a5870; /* Background color */
+    color: #f4ecdc; /* Text color */
+}
+
+.login-button-header:hover, .signup-button-header:hover {
+    background-color: var(--button-donate); /* Hover color to match Donate button */
+    color: #f4ecdc; /* Change text color on hover for better visibility */
+}
+
+.donate-button-header {
+    background-color: var(--button-donate); /* Specific color */
+    color: #f4ecdc; /* Text color */
+}
+
+.login-banner {
     display: flex;
     justify-content: center;
-    background-color: #deafa1   ;
+    background-color: white;
     padding: 1rem;
-  }
-  
-  .login-button-main {
+}
+
+.login-button-main {
     padding: 30px 300px;
     font-size: 2.1rem;
-    background-color: #db7859;
-    color: var(--black);
+    background-color: #deafa1;
+    color: #f4ecdc;
     border: none;
     cursor: pointer;
     transition: background-color 0.3s ease;
     font-family: 'Montserrat', sans-serif;
-  }
-  .login-button-main:hover {
-    background-color: #a3482c; /* Purple Gray color for hover effect */
-    
-  }
-  
-  .about-us, .store-info {
+}
+
+.login-button-main:hover {
+    background-color: #b17c6c;
+}
+
+.about-us, .store-info {
     text-align: center;
     padding: 2rem;
-    background-color: #f4ecdc; /* Background color for About Us and Store Info */
-  }
-  
-  .about-image {
+    background-color: #f4ecdc;
+}
+
+.about-image {
     max-width: 50%;
     height: auto;
     margin-bottom: 1rem;
-  }
-  
-  .store-location, .store-hours {
+}
+
+.store-location, .store-hours {
     font-family: 'Roboto', sans-serif;
-  }
-  
-  .home-footer {
+}
+
+.home-footer {
     text-align: center;
     padding: 1rem;
-    background-color: #deafa1;
+    background-color: #59475f;
     color: var(--black);
-  }
-  
-  h1, h2, h3 {
+}
+
+h1, h2, h3 {
     font-family: 'Montserrat', sans-serif;
-  }
+}
 
 .content-section, .store-section {
     display: flex;
     justify-content: space-between;
     align-items: center;
     padding: 4rem;
-  }
-  
-  .content-section {
-    background-color: #f4ecdc; /* Use the pale pink background color */
-  }
-  
-  .about-us {
+}
+
+.content-section {
+    background-color: #f4ecdc;
+}
+
+.about-us {
     flex: 1;
-    padding-right: 1rem; /* Add some space between the text and the image */
-  }
-  
-  .about-image {
+    padding-right: 1rem;
+}
+
+.about-image {
     flex: 1;
     max-width: 50%;
     height: auto;
     margin-left: 1rem;
-  }
-  .store-section{
+}
+
+.store-section {
     background-color: #deafa1;
-  }
-  .store-section > section {
+}
+
+.store-section > section {
     flex: 1;
     text-align: center;
     padding: 1rem;
+}
+
+/* ... other styles ... */
+
+.contact-button {
+    padding: 10px 20px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    font-family: 'Montserrat', sans-serif;
+    border: none;
+    transition: background-color 0.3s ease;
+    margin-left: 20px; /* Space from the contact text */
+    background-color: var(--button-donate); /* Purple color */
+    color: white; /* Text color */
   }
   
- 
+  .contact-button:hover {
+    background-color: #6a5870; /* Darker shade for hover, adjust if needed */
+  }
+  

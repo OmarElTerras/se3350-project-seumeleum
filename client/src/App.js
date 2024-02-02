@@ -1,5 +1,5 @@
 import React from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom';
 import AboutPage from './AboutPage'; // Make sure this file exists
 import ContactForm from './ContactForm'; // Make sure this file exists
 import NewsletterSignup from './NewsletterSignup'; // Make sure this file exists
@@ -12,6 +12,13 @@ function App() {
   return (
     <Router>
       <div className="App">
+      <header className="home-header">
+      <img src="./1.png" alt="Company Logo" className="company-logo" />
+        <h1 className="header-title">Ongoing Living & Learning Inc.</h1> {/* Title after the logo */}
+        <button className="login-button-header">User Login</button>
+        <button className="signup-button-header">Sign Up</button> {/* Added Sign Up button */}
+        <button className="donate-button-header">Donate</button> {/* Added Donate button */}
+      </header>
         <Routes>
           <Route path="/about" element={<AboutPage />} />
           <Route path="/contact" element={<ContactForm />} />
@@ -22,7 +29,17 @@ function App() {
           <Route path="/" element={<HomePage />} />
         </Routes>
       </div>
+      <footer className="home-footer">
+        <p>Contact us here</p>
+<Link to="/contact">        <button 
+          className="contact-button" 
+          style={{ backgroundColor: 'var(--button-donate)', color: 'white' }} // Inline styles for the button
+>Contact
+        </button ></Link>
+      </footer>
     </Router>
+
+    
   );
 }
 

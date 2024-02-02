@@ -6,6 +6,7 @@ import NewsletterSignup from './NewsletterSignup'; // Make sure this file exists
 import AdminPanel from './AdminPanel'; // Make sure this file exists
 import LoginPage from './LoginPage'; // Make sure this file exists
 import HomePage from './HomePage'; // Make sure this file exists
+import NewsLetter from './NewsletterSignup'
 import './App.css'; // Make sure this file exists and is in the same directory as App.js
 
 function App() {
@@ -13,6 +14,7 @@ function App() {
     <Router>
       <div className="App">
         <Routes>
+        <Route path="/newsletter" element={<NewsLetter />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/contact" element={<ContactForm />} />
           <Route path="/signup" element={<NewsletterSignup />} />

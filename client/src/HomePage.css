@@ -1,0 +1,113 @@
+:root {
+    --black: #000000;
+    --pale-pink: #deafa1;
+    --champagne: #f4ecdc;
+  }
+  
+  .home {
+    font-family: 'Roboto', sans-serif;
+  }
+  
+  .home-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: white; /* Top bar color changed to white */
+    padding: 1rem;
+  }
+  
+  .company-logo {
+    height: 75px; /* Increased logo size */
+  }
+  
+  .login-button-header {
+    padding: 10px 20px;
+    font-size: 1.1rem;
+    background-color: #db7859;
+    color: var(--black);
+    border: none;
+    cursor: pointer;
+    font-family: 'Montserrat', sans-serif;
+  }
+  
+  .login-banner {
+    display: flex;
+    justify-content: center;
+    background-color: #deafa1   ;
+    padding: 1rem;
+  }
+  
+  .login-button-main {
+    padding: 30px 300px;
+    font-size: 2.1rem;
+    background-color: #db7859;
+    color: var(--black);
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    font-family: 'Montserrat', sans-serif;
+  }
+  .login-button-main:hover {
+    background-color: #a3482c; /* Purple Gray color for hover effect */
+    
+  }
+  
+  .about-us, .store-info {
+    text-align: center;
+    padding: 2rem;
+    background-color: #f4ecdc; /* Background color for About Us and Store Info */
+  }
+  
+  .about-image {
+    max-width: 50%;
+    height: auto;
+    margin-bottom: 1rem;
+  }
+  
+  .store-location, .store-hours {
+    font-family: 'Roboto', sans-serif;
+  }
+  
+  .home-footer {
+    text-align: center;
+    padding: 1rem;
+    background-color: #deafa1;
+    color: var(--black);
+  }
+  
+  h1, h2, h3 {
+    font-family: 'Montserrat', sans-serif;
+  }
+
+.content-section, .store-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 4rem;
+  }
+  
+  .content-section {
+    background-color: #f4ecdc; /* Use the pale pink background color */
+  }
+  
+  .about-us {
+    flex: 1;
+    padding-right: 1rem; /* Add some space between the text and the image */
+  }
+  
+  .about-image {
+    flex: 1;
+    max-width: 50%;
+    height: auto;
+    margin-left: 1rem;
+  }
+  .store-section{
+    background-color: #deafa1;
+  }
+  .store-section > section {
+    flex: 1;
+    text-align: center;
+    padding: 1rem;
+  }
+  
+ 

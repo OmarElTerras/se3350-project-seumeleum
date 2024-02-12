@@ -5,6 +5,7 @@ import ContactForm from './ContactForm'; // Make sure this file exists
 import AdminPanel from './AdminPanel'; // Make sure this file exists
 import LoginPage from './LoginPage'; // Make sure this file exists
 import HomePage from './HomePage'; // Make sure this file exists
+import Newsletter from './NewsletterSignup';
 import './App.css'; // Make sure this file exists and is in the same directory as App.js
 
 function App() {
@@ -20,6 +21,7 @@ function App() {
       </header>
         <Routes>
           <Route path="/about" element={<AboutPage />} />
+          <Route path="/Newsletter" element={<Newsletter />} />
           <Route path="/contact" element={<ContactForm />} />
           <Route path="/login" element={<LoginPage />} />
           {/* Replace 'PrivateRoute' with your own logic to handle authentication */}

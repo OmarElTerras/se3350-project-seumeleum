@@ -5,6 +5,7 @@ import ContactForm from './ContactForm'; // Make sure this file exists
 import AdminPanel from './AdminPanel'; // Make sure this file exists
 import LoginPage from './LoginPage'; // Make sure this file exists
 import HomePage from './HomePage'; // Make sure this file exists
+import EmojiLogin from './EmojiLogin';
 import './App.css'; // Make sure this file exists and is in the same directory as App.js
 
 function App() {
@@ -22,6 +23,7 @@ function App() {
           <Route path="/about" element={<AboutPage />} />
           <Route path="/contact" element={<ContactForm />} />
           <Route path="/login" element={<LoginPage />} />
+          <Route path="/emoji-login" element={<EmojiLogin />} />
           {/* Replace 'PrivateRoute' with your own logic to handle authentication */}
           <Route path="/admin" element={<AdminPanel />} />
           <Route path="/" element={<HomePage />} />

@@ -27,8 +27,8 @@ function HomePage() {
     <div className="home">
    
       <div className="login-banner">
-        <button className="login-button-main">LOGIN</button>
-      </div>
+      <button className="login-button-main" onClick={() => navigate('/emoji-login')}>LOGIN</button>
+            </div>
 
       <div className="slider-container"> {/* Wrap Slider in this div */}
         <Slider {...sliderSettings}>

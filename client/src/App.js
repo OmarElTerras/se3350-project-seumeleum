@@ -35,10 +35,8 @@ function App() {
       </div>
       <footer className="home-footer">
         <p>Contact us here</p>
-<Link to="/contact">        <button 
-          className="contact-button" 
-          style={{ backgroundColor: 'var(--button-donate)', color: 'white' }} // Inline styles for the button
->Contact
+          <Link to="/contact"><button 
+          className="contact-button" >Contact
         </button ></Link>
       </footer>
     </Router>

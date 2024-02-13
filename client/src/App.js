@@ -6,6 +6,8 @@ import AdminPanel from './AdminPanel'; // Make sure this file exists
 import LoginPage from './LoginPage'; // Make sure this file exists
 import HomePage from './HomePage'; // Make sure this file exists
 import Register from './Register';
+import Newsletter from './NewsletterSignup'; // Make sure this file exists
+import EmojiLogin from './EmojiLogin';
 import './App.css'; // Make sure this file exists and is in the same directory as App.js
 import './ContactUs.css';
 

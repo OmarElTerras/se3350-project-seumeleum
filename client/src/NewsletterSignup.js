@@ -1,42 +1,82 @@
-/*
-import React from 'react';
-const nodemailer = require("nodemailer");
+import React, { useState } from 'react';
+import "./UploadPage.css";
 
-function Newsletter() {
+function UploadPage() {
+  const [file, setFile] = useState(null);
+  const [subject, setSubject] = useState('');
+  const [text, setText] = useState('');
+  const [statusMessage, setStatusMessage] = useState('');
+  const [statusType, setStatusType] = useState(''); // New state to track the type of status
 
-  const sendEmail = () => {
-    const transporter = nodemailer.createTransport({
-      service: "gmail",
-      auth: {
-        user: "CheerfulContact2@gmail.com",
-        pass: "bjjo gzhi akuu wadv",
-      },
-    });
+  const handleFileChange = (event) => {
+    setFile(event.target.files[0]);
+  };
 
-    const mailOptions = {
-      from: 'CheerfulContact2@gmail.com',
-      to: "manavsingh905@gmail.com",
-      subject: 'Newsletter',
-      text: 'This is the newsletter from me',
-    };
+  const handleSubjectChange = (event) => {
+    setSubject(event.target.value);
+  };
 
-    // Send the email
-    transporter.sendMail(mailOptions, (error, info) => {
-      if (error) {
-        console.error('Error sending email: ', error);
+  const handleTextChange = (event) => {
+    setText(event.target.value);
+  };
+
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+    if (!file) {
+      setStatusMessage('Please select a file first!');
+      setStatusType('failed'); // Use 'failed' type for error message
+      return;
+    }
+
+    setStatusMessage('Uploading...');
+    setStatusType('uploading'); // Use 'uploading' type for uploading message
+
+    const formData = new FormData();
+    formData.append('pdf', file);
+    formData.append('subject', subject);
+    formData.append('text', text);
+
+    try {
+      const response = await fetch('http://localhost:3000/api/authorize/newsletter', {
+        method: 'POST',
+        body: formData,
+      });
+      const result = await response.json();
+      if (result.success) {
+        setStatusMessage('PDF uploaded and email sent!');
+        setStatusType('success'); // Use 'success' type for success message
       } else {
-        console.log('Email sent: ' + info.response);
+        setStatusMessage('Failed to upload PDF!');
+        setStatusType('failed'); // Keep 'failed' type for error message
       }
-    });
-  }
+    } catch (error) {
+      console.log('Error uploading PDF:', error);
+      setStatusMessage('Failed to upload PDF!');
+      setStatusType('failed'); // Keep 'failed' type for error message
+    }
+  };
 
   return (
-    <div>
-      <p>About the company...</p>
-      <button>Send Newsletter</button>
+    <div className="UploadPage">
+      <h1>Upload a PDF to Send in Newsletter</h1>
+      <form onSubmit={handleSubmit}>
+        <div>
+          <label>Subject:</label>
+          <input type="text" value={subject} onChange={handleSubjectChange} />
+        </div>
+        <div>
+          <label>Body:</label>
+          <textarea value={text} onChange={handleTextChange} />
+        </div>
+        <div>
+          <input type="file" accept="application/pdf" onChange={handleFileChange} />
+        </div>
+        <button type="submit">Upload and Send</button>
+        {/* Conditionally render the status message with different classes */}
+        <div className={`statusMessage ${statusType}`}>{statusMessage}</div>
+      </form>
     </div>
   );
 }
 
-export default Newsletter;
-*/
+export default UploadPage;

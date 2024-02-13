@@ -92,7 +92,7 @@ res.status(500).send('Server error');
 }
 });
 
-app.use('/api/authorize', router);
+//app.use('/api/authorize', router);
 
 
 router.post('/newsletter', async (req, res)=>{

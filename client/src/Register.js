@@ -10,7 +10,7 @@ const Register = () => {
 
     const handleSubmit = (event) => {
         event.preventDefault();
-        fetch('http://localhost:3000/api/authorize/register', {
+        fetch('http://localhost:3000/register', {
     method: 'POST',
     headers: {
         'Content-Type': 'application/json',

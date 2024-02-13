@@ -1,6 +1,8 @@
 import React from 'react';
 import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom';
 import AboutPage from './AboutPage'; // Make sure this file exists
+import Newsletter from './NewsletterSignup'
+import EmojiLogin from './EmojiLogin'
 import ContactForm from './ContactForm'; // Make sure this file exists
 import AdminPanel from './AdminPanel'; // Make sure this file exists
 import LoginPage from './LoginPage'; // Make sure this file exists

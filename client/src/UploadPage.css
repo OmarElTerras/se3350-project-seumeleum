@@ -73,7 +73,7 @@ body, html {
   font-family: 'Montserrat', sans-serif;
   transition: background-color 0.3s ease;
 }
-
+  
 .UploadPage form button:hover {
   background-color: #a3482c; /* Darker shade for hover effect */
 }

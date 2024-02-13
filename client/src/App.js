@@ -31,6 +31,7 @@ function App() {
             <Route path="/login" element={<LoginPage />} />
             <Route path="/emoji-login" element={<EmojiLogin />} />
             <Route path="/admin" element={<AdminPanel />} />
+            <Route path="/register" element={<Register/>}/>  
             <Route path="/" element={<HomePage />} />
           </Routes>
         </div>

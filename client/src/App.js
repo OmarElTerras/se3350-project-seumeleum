@@ -6,21 +6,25 @@ import AdminPanel from './AdminPanel'; // Make sure this file exists
 import LoginPage from './LoginPage'; // Make sure this file exists
 import HomePage from './HomePage'; // Make sure this file exists
 import EmojiLogin from './EmojiLogin';
+import Newsletter from './NewsletterSignup';
 import './App.css'; // Make sure this file exists and is in the same directory as App.js
+import './ContactUs.css';
 
 function App() {
   return (
     <Router>
       <div className="App">
       <header className="home-header">
-      <img src="./1.png" alt="Company Logo" className="company-logo" />
-        <h1 className="header-title">Ongoing Living & Learning Inc.</h1> {/* Title after the logo */}
-        <button className="login-button-header">User Login</button>
-        <button className="signup-button-header">Sign Up</button> {/* Added Sign Up button */}
-        <button className="donate-button-header">Donate</button> {/* Added Donate button */}
-      </header>
+          <img src="./1.png" alt="Company Logo" className="company-logo" />
+          <h1 className="header-title">Ongoing Living & Learning Inc.</h1>
+          <Link to="/"><button className="home-button-header">Home</button></Link>
+          <button className="login-button-header">User Login</button>
+          <button className="signup-button-header">Sign Up</button>
+          <button className="donate-button-header">Donate</button>
+        </header>
         <Routes>
           <Route path="/about" element={<AboutPage />} />
+          <Route path="/Newsletter" element={<Newsletter />} />
           <Route path="/contact" element={<ContactForm />} />
           <Route path="/login" element={<LoginPage />} />
           <Route path="/emoji-login" element={<EmojiLogin />} />

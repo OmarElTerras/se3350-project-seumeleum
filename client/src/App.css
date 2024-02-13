@@ -15,4 +15,37 @@
   background-color: var(--champagne);
 }
 
+.home-footer {
+  background-color: var(--purple); /* Purple background for footer */
+  display: flex; /* Use flexbox for alignment */
+  align-items: center; /* Center items vertically */
+  justify-content: center; /* Center items horizontally */
+  padding: 1rem; /* Add padding for spacing */
+  text-align: center; /* Center text */
+}
+
+.home-footer p {
+  color: var(--champagne); /* Champagne color text */
+  margin-right: 10px; /* Add some space between the text and the button */
+  font-size: 1.2rem; /* Adjust the size as needed */
+  font-family: 'Montserrat', sans-serif; /* Font styling */
+}
+
+.contact-button {
+  background-color: var(--button-donate); /* Use the donate button color */
+  color: white; /* Text color */
+  border-radius: 20px; /* Rounded corners */
+  box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2); /* Shadow effect */
+  padding: 10px 20px; /* Padding inside the button */
+  font-size: 1.1rem; /* Font size */
+  border: none; /* No border */
+  cursor: pointer; /* Cursor to pointer */
+  transition: background-color 0.3s ease; /* Transition for hover effect */
+  font-family: 'Montserrat', sans-serif; /* Font styling */
+}
+
+.contact-button:hover {
+  background-color: #423048; /* Darker shade for hover */
+}
+
 /* Other styles will be added here. Each component will have its own CSS module for scoped styling. */

@@ -1,0 +1,104 @@
+/* UploadPage.css */
+/* Assuming --champagne and --terra-cotta are defined in a global CSS file or in :root in this file */
+:root {
+  --champagne: #f4ecdc; /* Light beige background */
+  --terra-cotta: #e2725b; /* Terra cotta for buttons */
+  --black: #000000; /* Black color for text */
+}
+
+body, html {
+  height: 100%;
+  margin: 0;
+  background-color: var(--champagne);
+}
+
+.UploadPage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 4rem 1rem;
+}
+
+.UploadPage h1 {
+  color: var(--black);
+  font-family: 'Montserrat', sans-serif;
+  margin-bottom: 2rem;
+}
+
+.UploadPage form {
+  width: 100%;
+  max-width: 500px;
+  padding: 2rem;
+  background-color: #d5cbb7; /* A neutral, warm beige */
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  font-family: 'Roboto', sans-serif;
+}
+
+.UploadPage form label {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: var(--black);
+  font-size: 1rem;
+  text-align: left;
+}
+
+.UploadPage form input[type="text"],
+.UploadPage form textarea,
+.UploadPage form input[type="file"] {
+  width: calc(100% - 1.6rem); /* Adjust input width considering padding */
+  padding: 0.8rem;
+  margin-bottom: 1.2rem;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+  font-family: 'Roboto', sans-serif;
+}
+
+.UploadPage form textarea {
+  height: 150px;
+  resize: vertical;
+}
+
+.UploadPage form button {
+  width: 100%;
+  padding: 1rem;
+  border: none;
+  border-radius: 4px;
+  background-color: var(--terra-cotta); /* Use variable for button color */
+  color: white;
+  font-size: 1rem;
+  cursor: pointer;
+  font-family: 'Montserrat', sans-serif;
+  transition: background-color 0.3s ease;
+}
+
+.UploadPage form button:hover {
+  background-color: #a3482c; /* Darker shade for hover effect */
+}
+
+/* Responsiveness */
+@media (max-width: 768px) {
+  .UploadPage form {
+    padding: 1rem;
+  }
+}
+
+.statusMessage {
+  margin-top: 20px;
+  font-size: 16px;
+}
+
+.statusMessage.uploading {
+  color: black;
+}
+
+.statusMessage.success {
+  color: green;
+}
+
+.statusMessage.failed {
+  color: red;
+}
+

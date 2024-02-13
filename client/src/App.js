@@ -5,9 +5,6 @@ import ContactForm from './ContactForm';
 import AdminPanel from './AdminPanel';
 import LoginPage from './LoginPage';
 import HomePage from './HomePage';
-import EmojiLogin from './EmojiLogin';
-import Newsletter from './NewsletterSignup';
-import './App.css'; // Ensure this file exists
 import Register from './Register';
 import Newsletter from './NewsletterSignup'; // Make sure this file exists
 import EmojiLogin from './EmojiLogin';

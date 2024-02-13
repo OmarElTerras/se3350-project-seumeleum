@@ -32,7 +32,10 @@ const EmojiLogin = () => {
     
     <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', paddingTop: '20px', paddingBottom: '20px', gap: '20px', minHeight: 'calc(100vh - var(--header-footer-height))' }}>
       {/* Adjust --header-footer-height to the combined height of your header and footer */}
+      <br></br>
+      <br></br>
       <div style={{ display: 'flex', justifyContent: 'center', flexWrap: 'wrap', gap: '10px' }}>
+        
         {[...Array(6)].map((_, index) => (
           <div key={index} style={{
             padding: '30px',
@@ -46,6 +49,7 @@ const EmojiLogin = () => {
             backgroundColor: 'white',
             margin: '5px',
             borderRadius: '15px',
+      
           }}>
             {selectedEmojis[index]}
             <div>
@@ -55,6 +59,7 @@ const EmojiLogin = () => {
           
         ))}
       </div>
+      
       <div style={{ display: 'flex', flexDirection: 'row', justifyContent: 'center', gap: '10px' }}>
         {emojiOptions.map((emoji, index) => (
           <button
@@ -66,10 +71,33 @@ const EmojiLogin = () => {
           </button>
         ))}
       </div>
-      <button onClick={handleSubmit} disabled={selectedEmojis.length < 6} style={{ padding: '10px 20px', fontSize: '18px', marginBottom: 'var(--login-bottom-space, 20px)' }}>
-        Log In
-      </button>
+
+      <button
+  onClick={handleSubmit}
+  disabled={selectedEmojis.length < 6}
+  style={{
+    backgroundColor: '#deafa1', // Replace with your actual color code
+    color: '#f4ecdc', // Text color
+    padding: '15px 30px', // Adjust the padding as necessary
+    fontSize: '1.5rem', // Adjust font size as necessary
+    border: 'none', // No border
+    borderRadius: '30px', // Fully rounded corners (adjust as necessary)
+    boxShadow: '0 4px 8px rgba(0, 0, 0, 0.2)', // Drop shadow
+    display: 'flex', // Use flexbox for alignment
+    justifyContent: 'center', // Center content horizontally
+    alignItems: 'center', // Center content vertically
+    cursor: 'pointer', // Pointer cursor on hover
+    outline: 'none', // No outline when focused (accessibility implications)
+    transition: 'background-color 0.3s ease', // Smooth transition for hover effect
+    width: '250px', // Full width
+    marginBottom: '20px', // Margin at the bottom
+  }}
+>
+  <img src="./loginpic.png" alt="Login" style={{ marginRight: '10px' , height: '50px' }} /> {/* Adjust path as necessary */}
+  Log In
+</button>
     </div>
+    
     
   );
 };

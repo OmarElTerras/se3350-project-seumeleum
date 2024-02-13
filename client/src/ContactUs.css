@@ -16,7 +16,7 @@ body, html {
   }
   
   .contact-us-title {
-    color: var(--black);
+    color: #59475f;
     font-family: 'Montserrat', sans-serif;
     margin-bottom: 2rem;
   }
@@ -34,7 +34,7 @@ body, html {
   form label {
     display: block;
     margin-bottom: 0.5rem;
-    color: var(--black);
+    color: #423048;
     font-size: 1rem;
     text-align: left;
   }
@@ -60,7 +60,7 @@ body, html {
     padding: 1rem;
     border: none;
     border-radius: 4px;
-    background-color: var(--terra-cotta);
+    background-color: #59475f;
     color: white;
     font-size: 1rem;
     cursor: pointer;
@@ -69,7 +69,7 @@ body, html {
   }
   
   form input[type="submit"]:hover {
-    background-color: #a3482c;
+    background-color: #423048;
   }
   
   /* Responsiveness */
@@ -78,4 +78,21 @@ body, html {
       padding: 1rem;
     }
   }
+  
+
+  .contact-button {
+    border-radius: 20px; /* Adjust as needed for desired roundness */
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2); /* This will add a shadow */
+    font-size: 16px; /* Adjust as needed */
+    color: #ffffff; /* Or any other color that fits your design */
+    background-color: #007bff; /* Or any other color that fits your design */
+    /* Add other styling as needed to make it consistent with your design */
+  }
+  
+  .contact-text {
+    font-size: 18px; /* Adjust as needed */
+    color: #333333; /* Or any other color that fits your design */
+    /* Add other styling as needed to make it consistent with your design */
+  }
+
   

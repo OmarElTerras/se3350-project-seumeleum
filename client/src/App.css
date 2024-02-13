@@ -13,6 +13,9 @@
   font-family: 'Arial', sans-serif;
   color: var(--black);
   background-color: var(--champagne);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
 }
 
 .home-footer {
@@ -48,4 +51,9 @@
   background-color: #423048; /* Darker shade for hover */
 }
 
+.main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
 /* Other styles will be added here. Each component will have its own CSS module for scoped styling. */

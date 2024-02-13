@@ -12,7 +12,7 @@ const userSchema = new Schema({
     isdeactivated: { type: Boolean, default: true },
     isemployeee: {type: Boolean, default: false},
     isclient: {type: Boolean, default: false},
-    newsletter: {type: String, enum: ['Yes', 'No'], default: 'Yes'},
+    newsletter: {type: String, enum: ['Yes', 'No'], default: 'No'},
     });
 
 module.exports = mongoose.model('User', userSchema);

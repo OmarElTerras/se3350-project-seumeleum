@@ -67,7 +67,7 @@ const Register = () => {
                 Sign up for newslettes?
             <input
                 type='checkbox'
-                checked = {newsletter === 'Yes'}
+                checked = {newsletter === 'No'}
                 onChange = {(e) => setnewsletter(e.target.checked ? 'Yes' : 'No')}
             />
             </label>

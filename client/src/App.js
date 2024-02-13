@@ -7,7 +7,8 @@ import ContactForm from './ContactForm'; // Make sure this file exists
 import AdminPanel from './AdminPanel'; // Make sure this file exists
 import LoginPage from './LoginPage'; // Make sure this file exists
 import HomePage from './HomePage'; // Make sure this file exists
-import Register from './Register';
+import Newsletter from './NewsletterSignup';
+import Calendar from './Calendar'
 import './App.css'; // Make sure this file exists and is in the same directory as App.js
 import './ContactUs.css';
 
@@ -28,10 +29,10 @@ function App() {
           <Route path="/Newsletter" element={<Newsletter />} />
           <Route path="/contact" element={<ContactForm />} />
           <Route path="/login" element={<LoginPage />} />
-          <Route path="/emoji-login" element={<EmojiLogin />} />
           {/* Replace 'PrivateRoute' with your own logic to handle authentication */}
           <Route path="/admin" element={<AdminPanel />} />
-          <Route path="/register" element={<Register/>} />
+          <Route path="/cal" element={<Calendar />} />
+
           <Route path="/" element={<HomePage />} />
         </Routes>
       </div>

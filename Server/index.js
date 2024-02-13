@@ -43,21 +43,15 @@ router.post('/register', async (req, res) => {
 const salt = await bcrypt.genSalt(10);
 const hashedPassword = await bcrypt.hash(password, salt);
 
-const verificationToken = crypto.randomBytes(20).toString('hex');
-
-//const verificationTokenExpires = Date.now() + 24*60*60*1000;
 user = new User({
     username,
     email,
     password: hashedPassword,
     newsletter,
-    verificationToken,
-    verificationTokenExpires
 });
 await user.save();
-//const verificationLink = `${verificationToken}`;
 
-res.status(201).json({ message: 'User registered successfully.', verificationLink });
+res.status(201).json({ message: 'User registered successfully.'});
 } catch (err) {
     console.error(err.message)
     res.status(500).json({ error: 'Server error' })

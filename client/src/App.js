@@ -8,6 +8,8 @@ import HomePage from './HomePage';
 import EmojiLogin from './EmojiLogin';
 import Newsletter from './NewsletterSignup';
 import './App.css'; // Ensure this file exists
+import Register from './Register';
+import './App.css'; // Make sure this file exists and is in the same directory as App.js
 import './ContactUs.css';
 
 function App() {

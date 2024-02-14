@@ -8,6 +8,7 @@ import HomePage from './HomePage';
 import Register from './Register';
 import Newsletter from './NewsletterSignup'; // Make sure this file exists
 import EmojiLogin from './EmojiLogin';
+import Calendar from './Calendar';
 import './App.css'; // Make sure this file exists and is in the same directory as App.js
 import './ContactUs.css';
 
@@ -31,7 +32,8 @@ function App() {
             <Route path="/login" element={<LoginPage />} />
             <Route path="/emoji-login" element={<EmojiLogin />} />
             <Route path="/admin" element={<AdminPanel />} />
-            <Route path="/register" element={<Register/>}/>  
+            <Route path="/register" element={<Register/>}/> 
+            <Route path="/Calendar" element={<Calendar/>}/>   
             <Route path="/" element={<HomePage />} />
           </Routes>
         </div>

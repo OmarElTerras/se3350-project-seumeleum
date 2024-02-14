@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom';
 import AboutPage from './AboutPage';
 import ContactForm from './ContactForm';
@@ -13,6 +13,9 @@ import './App.css'; // Make sure this file exists and is in the same directory a
 import './ContactUs.css';
 
 function App() {
+  useEffect(() => {
+    document.title = "CHEER"; // This sets the tab title
+  }, []);
   return (
     <Router>
       <div className="App">
@@ -21,7 +24,7 @@ function App() {
           <h1 className="header-title">Ongoing Living & Learning Inc.</h1>
           <Link to="/"><button className="home-button-header">Home</button></Link>
           <Link to="/login"><button className="login-button-header">User Login</button></Link>
-          <button className="signup-button-header">Sign Up</button>
+          <Link to="/register"><button className="signup-button-header">Sign Up</button></Link>
           <button className="donate-button-header">Donate</button>
         </header>
         <div className="main-content"> {/* This div wraps around Routes to allow flex styling */}

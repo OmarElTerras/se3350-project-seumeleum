@@ -61,11 +61,11 @@ function UploadPage() {
       <h1>Upload a PDF to Send in Newsletter</h1>
       <form onSubmit={handleSubmit}>
         <div>
-          <label>Subject:</label>
+          <label>Subject</label>
           <input type="text" value={subject} onChange={handleSubjectChange} />
         </div>
         <div>
-          <label>Body:</label>
+          <label>Body</label>
           <textarea value={text} onChange={handleTextChange} />
         </div>
         <div>

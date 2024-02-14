@@ -3,14 +3,15 @@ import React, { useState, useEffect } from 'react';
 const EmojiLogin = () => {
   const emojiOptions = ['😀', '😂', '🥰'];
   const [selectedEmojis, setSelectedEmojis] = useState([]);
+  const [isHovered, setIsHovered] = useState(false); // State to handle hover
 
-  const handleEmojiClick = emoji => {
+  const handleEmojiClick = (emoji) => {
     if (selectedEmojis.length < 6) {
       setSelectedEmojis([...selectedEmojis, emoji]);
     }
   };
 
-  const handleBackspace = event => {
+  const handleBackspace = (event) => {
     if (event.key === 'Backspace' && selectedEmojis.length > 0) {
       setSelectedEmojis(selectedEmojis.slice(0, -1));
     }
@@ -28,15 +29,35 @@ const EmojiLogin = () => {
     alert(`Logged in with: ${selectedEmojis.join(' ')}`);
   };
 
+  // Function to handle mouse enter event
+  const handleMouseEnter = () => {
+    setIsHovered(true);
+  };
+
+  // Function to handle mouse leave event
+  const handleMouseLeave = () => {
+    setIsHovered(false);
+  };
+
   return (
-    
-    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', paddingTop: '20px', paddingBottom: '20px', gap: '20px', minHeight: 'calc(100vh - var(--header-footer-height))' }}>
-      {/* Adjust --header-footer-height to the combined height of your header and footer */}
+    <div style={{
+      display: 'flex',
+      flexDirection: 'column',
+      alignItems: 'center',
+      paddingTop: '20px',
+      paddingBottom: '20px',
+      gap: '20px',
+      minHeight: 'calc(100vh - var(--header-footer-height))'
+    }}>
+         <br></br>
+         <br></br>
+
       <br></br>
-      <br></br>
+      {/* Emoji placeholders */}
       <div style={{ display: 'flex', justifyContent: 'center', flexWrap: 'wrap', gap: '10px' }}>
-        
+
         {[...Array(6)].map((_, index) => (
+          
           <div key={index} style={{
             padding: '30px',
             fontSize: '100px',
@@ -49,17 +70,12 @@ const EmojiLogin = () => {
             backgroundColor: 'white',
             margin: '5px',
             borderRadius: '15px',
-      
           }}>
             {selectedEmojis[index]}
-            <div>
-              <br />
-            </div>
           </div>
-          
         ))}
       </div>
-      
+      {/* Emoji selection buttons */}
       <div style={{ display: 'flex', flexDirection: 'row', justifyContent: 'center', gap: '10px' }}>
         {emojiOptions.map((emoji, index) => (
           <button
@@ -71,34 +87,39 @@ const EmojiLogin = () => {
           </button>
         ))}
       </div>
-
+      {/* Login button */}
       <button
-  onClick={handleSubmit}
-  disabled={selectedEmojis.length < 6}
-  style={{
-    backgroundColor: '#deafa1', // Replace with your actual color code
-    color: '#f4ecdc', // Text color
-    padding: '15px 30px', // Adjust the padding as necessary
-    fontSize: '1.5rem', // Adjust font size as necessary
-    border: 'none', // No border
-    borderRadius: '30px', // Fully rounded corners (adjust as necessary)
-    boxShadow: '0 4px 8px rgba(0, 0, 0, 0.2)', // Drop shadow
-    display: 'flex', // Use flexbox for alignment
-    justifyContent: 'center', // Center content horizontally
-    alignItems: 'center', // Center content vertically
-    cursor: 'pointer', // Pointer cursor on hover
-    outline: 'none', // No outline when focused (accessibility implications)
-    transition: 'background-color 0.3s ease', // Smooth transition for hover effect
-    width: '250px', // Full width
-    marginBottom: '20px', // Margin at the bottom
-  }}
->
-  <img src="./loginpic.png" alt="Login" style={{ marginRight: '10px' , height: '50px' }} /> {/* Adjust path as necessary */}
-  Log In
-</button>
+        onClick={handleSubmit}
+        disabled={selectedEmojis.length < 6}
+        onMouseEnter={handleMouseEnter}
+        onMouseLeave={handleMouseLeave}
+        style={{
+          backgroundColor: isHovered ? '#6a5870' : '#deafa1', // Change color on hover
+          color: '#f4ecdc',
+          padding: '15px 30px',
+          fontSize: '1.5rem',
+          border: 'none',
+          borderRadius: '30px',
+          boxShadow: '0 4px 8px rgba(0, 0, 0, 0.2)',
+          display: 'flex',
+          justifyContent: 'center',
+          alignItems: 'center',
+          cursor: 'pointer',
+          outline: 'none',
+          transition: 'background-color 0.3s ease',
+          width: '250px',
+          marginBottom: '20px',
+        }}
+      >
+        <img src="./loginpic.png" alt="Login" style={{ marginRight: '10px', height: '50px' }} />
+        Log In
+      </button>
+      <br></br>
+      <br></br>
+      <br></br>
+      <br></br>
+
     </div>
-    
-    
   );
 };
 

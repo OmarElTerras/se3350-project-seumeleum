@@ -1,0 +1,54 @@
+.footer {
+    background-color: #6a5870; /* Replace with the exact color code from your brand */
+    color: white;
+    padding: 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    text-align: left;
+  }
+  
+  .footer-section h2,
+  .footer-section h3 {
+    margin: 0;
+    padding: 0.5rem 0;
+  }
+  
+  .footer-section a {
+    color: #ddd; /* Lighter text color for links */
+    display: block; /* Each link on a new line */
+    margin-bottom: 0.5rem;
+  }
+  
+  .footer-section a:hover {
+    text-decoration: underline; /* Assuming you want underline on hover */
+  }
+  
+  .footer-button {
+    background-color: #deafa1; /* Your brand's pink color */
+    border: none;
+    color: white;
+    padding: 1rem 2rem;
+    border-radius: 2rem;
+    text-decoration: none;
+    display: inline-block;
+    margin-top: 0.5rem;
+    transition: background-color 0.3s;
+  }
+  
+  .footer-button:hover {
+    background-color: #bb8879; /* Darker pink color for hover */
+  }
+  
+  /* Responsive layout for smaller screens */
+  @media (max-width: 768px) {
+    .footer {
+      flex-direction: column;
+      text-align: center;
+    }
+  
+    .footer-section {
+      margin-bottom: 1rem;
+    }
+  }
+  

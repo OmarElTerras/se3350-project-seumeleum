@@ -109,46 +109,54 @@ router.post('/login', async (req, res) => {
 app.use('/api', router);
 
 
-router.post('/newsletter', async (req, res)=>{
-    if (!req.files || Object.keys(req.files).length === 0) {
-        return res.status(400).send('No files were uploaded.');
-      }
-    
-      // The name 'pdf' comes from the name attribute in your input tag
-      let uploadedFile = req.files.pdf;
-      let subject = req.body.subject; // Get the subject from the form data
-      let text = req.body.text;
-      // Use the mv() method to place the file somewhere on your server
-      const filePath = uploadedFile.name;
-      uploadedFile.mv(filePath, function(err) {
-        if (err) {
-          return res.status(500).send(err);
-        }
-    
-
-        let mailOptions = {
-            from: 'CheerfulContact2@gmail.com',
-            to: ['manavsingh905@gmail.com', 'msing344@uwo.ca'],
-            subject: subject, // Use the subject from the form data
-            text: text, // Use the text from the form data
-            attachments: [
-              { path: filePath }
-            ],
-          };
-    
-        transporter.sendMail(mailOptions, function(error, info){
-          if (error) {
-            console.log(error);
-            res.status(500).send('Error sending email.');
-          } else {
-            console.log('Email sent: ' + info.response);
-            res.send({ success: true, message: 'Email sent successfully.' })}
-        });
-      });
-    });
-    
-
-
-
-
-
+router.post('/newsletter', async (req, res) => {
+    const db = getDb();
+    const usersCollection = db.collection('users');
+  
+    try {
+      // Fetch all users who have subscribed to the newsletter
+      const subscribers = await usersCollection.find({ newsletter: true }).toArray();
+  
+      // Extract emails from the subscribers
+      const subscriberEmails = subscribers.map(subscriber => subscriber.email);
+  
+      if (!req.files || Object.keys(req.files).length === 0) {
+        return res.status(400).send('No files were uploaded.');
+      }
+  
+      let uploadedFile = req.files.pdf;
+      let subject = req.body.subject; // Get the subject from the form data
+      let text = req.body.text;
+  
+      // Use the mv() method to place the file somewhere on your server
+      const filePath = uploadedFile.name;
+      uploadedFile.mv(filePath, function (err) {
+        if (err) {
+          return res.status(500).send(err);
+        }
+  
+        let mailOptions = {
+          from: 'CheerfulContact2@gmail.com',
+          Bcc: subscriberEmails, // Use the subscriber emails
+          subject: subject, // Use the subject from the form data
+          text: text, // Use the text from the form data
+          attachments: [
+            { path: filePath }
+          ],
+        };
+  
+        transporter.sendMail(mailOptions, function (error, info) {
+          if (error) {
+            console.log(error);
+            res.status(500).send('Error sending email.');
+          } else {
+            console.log('Email sent: ' + info.response);
+            res.send({ success: true, message: 'Email sent successfully.' });
+          }
+        });
+      });
+    } catch (error) {
+      console.error('Error fetching subscribers:', error);
+      res.status(500).send('Error processing your request.');
+    }
+  });

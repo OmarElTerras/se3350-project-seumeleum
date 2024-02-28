@@ -6,7 +6,7 @@ import LoginPage from './LoginPage';
 import HomePage from './HomePage';
 import Register from './Register';
 import EmojiLogin from './EmojiLogin';
-import Admin from './AdminPage';
+import Calendar from './Calendar';
 import './App.css'; // Make sure this file exists and is in the same directory as App.js
 import './ContactUs.css';
 import './Footer.css'; // Make sure you link the CSS file
@@ -34,7 +34,7 @@ function App() {
             <Route path="/login" element={<LoginPage />} />
             <Route path="/emoji-login" element={<EmojiLogin />} />
             <Route path="/register" element={<Register/>}/> 
-            <Route path="/Admin" element={<Admin/>}/>   
+            <Route path="/Calendar" element={<Calendar/>}/>   
             <Route path="/" element={<HomePage />} />
           </Routes>
         </div>

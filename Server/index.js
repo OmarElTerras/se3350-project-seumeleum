@@ -78,37 +78,32 @@ router.post('/register', async (req, res) => {
 });
 
 router.post('/login', async (req, res) => {
-const { email, password } = req.body;
+  const { email, password } = req.body;
+  const db = getDb(); 
+  const usersCollection = db.collection('users');
 
-try {
-let user = await User.findOne({ email });
-if (!user) {
-    return res.status(401).json({ msg: 'Invalid Credentials' });
-}
+  try {
+      let user = await usersCollection.findOne({ email });
+      if (!user) {
+          return res.status(401).json({ msg: 'Invalid Credentials' });
+      }
 
-const isMatch = await bcrypt.compare(password, user.password);
-if (!isMatch) {
-    return res.status(401).json({ msg: 'Invalid Credentials' });
-}
+      const isMatch = await bcrypt.compare(password, user.password);
+      if (!isMatch) {
+          return res.status(401).json({ msg: 'Invalid Credentials' });
+      }
 
-if (user.isdeactivated) {
-    return res.status(403).json({ msg: 'Account is deactivated. Please contact admin.' });
-}
+      if (user.isdeactivated) {
+          return res.status(403).json({ msg: 'Account is deactivated. Please contact admin.' });
+      }
 
-const payload = { user: { id: user.id } };
-jwt.sign(
-    payload,
-    process.env.JWT_SECRET, 
-    { expiresIn: '1h' },
-    (err, token) => {
-        if (err) throw err;
-        res.json({ token, isEmailVerified: user.isEmailVerified, isAdmin: user.isAdmin });
-    }
-);
-} catch (err) {
-console.error(err.message);
-res.status(500).send('Server error');
-}
+
+      res.status(200).json({ msg: 'Login successful', user: { id: user._id, email: user.email, username: user.username } });
+
+  } catch (err) {
+      console.error(err.message);
+      res.status(500).json({ error: 'Server error' }); 
+  }
 });
 
 app.use('/api', router);

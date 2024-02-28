@@ -9,6 +9,7 @@ import Register from './Register';
 import Newsletter from './NewsletterSignup'; // Make sure this file exists
 import EmojiLogin from './EmojiLogin';
 import Calendar from './Calendar';
+import ParentPage from './ParentPage';
 import './App.css'; // Make sure this file exists and is in the same directory as App.js
 import './ContactUs.css';
 import './Footer.css'; // Make sure you link the CSS file
@@ -39,6 +40,7 @@ function App() {
             <Route path="/admin" element={<AdminPanel />} />
             <Route path="/register" element={<Register/>}/> 
             <Route path="/Calendar" element={<Calendar/>}/>   
+            <Route path="/ParentPage" element={<ParentPage/>}/>   
             <Route path="/" element={<HomePage />} />
           </Routes>
         </div>

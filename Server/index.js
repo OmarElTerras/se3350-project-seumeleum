@@ -1,6 +1,6 @@
 const express = require('express')
 const path = require('path')
-const connectDB = require('./db');
+const { connectDB, getDb } = require('./db')
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const User = require('./User');
@@ -17,7 +17,17 @@ app.use(cors());
 app.use(express.json())
 app.use(fileUpload())
 
+const startServer = async () => {
+    await connectDB();
 
+    app.use('/api', router);
+
+    app.listen(port, () => {
+        console.log(`Listening to Port ${port}`);
+    });
+};
+
+startServer();
 
 const transporter = nodemailer.createTransport({
     service: 'gmail', 
@@ -30,32 +40,41 @@ const transporter = nodemailer.createTransport({
     }
   });
 
-connectDB()
+db = connectDB()
 
 router.post('/register', async (req, res) => {
+    const db = getDb();
+    const usersCollection = db.collection('users');
+
     try {
         const { email, password, username, newsletter } = req.body;
-        let user = await User.findOne({ email });
-    if (user) {
-        return res.status(400).send('User already exists');
+
+        const user = await usersCollection.findOne({ email });
+        if (user) {
+            return res.status(400).send('User already exists');
+        }
+
+        const salt = await bcrypt.genSalt(10);
+        const hashedPassword = await bcrypt.hash(password, salt);
+
+        const newUser = {
+            username,
+            email,
+            password: hashedPassword,
+            newsletter,
+            isEmailVerified: false,
+            isAdmin: false,
+            isdeactivated: true,
+            isemployeee: false,
+            isclient: false,
+        };
+
+        await usersCollection.insertOne(newUser);
+        res.status(201).json({ message: 'User registered successfully.' });
+    } catch (err) {
+        console.error(err.message);
+        res.status(500).json({ error: 'Server error' });
     }
-
-const salt = await bcrypt.genSalt(10);
-const hashedPassword = await bcrypt.hash(password, salt);
-
-user = new User({
-    username,
-    email,
-    password: hashedPassword,
-    newsletter,
-});
-await user.save();
-
-res.status(201).json({ message: 'User registered successfully.'});
-} catch (err) {
-    console.error(err.message)
-    res.status(500).json({ error: 'Server error' })
-}
 });
 
 router.post('/login', async (req, res) => {
@@ -92,7 +111,7 @@ res.status(500).send('Server error');
 }
 });
 
-//app.use('/api/authorize', router);
+app.use('/api', router);
 
 
 router.post('/newsletter', async (req, res)=>{
@@ -136,10 +155,5 @@ router.post('/newsletter', async (req, res)=>{
 
 
 
-
-
-app.listen(port, () => { 
-    console.log(`Listening to Port ${port}`); 
-});
 
 

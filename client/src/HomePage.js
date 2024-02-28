@@ -101,7 +101,7 @@ function HomePage() {
           <br></br>
           <br></br>
             <h3>Store Location</h3>
-            <p>8685 Rock Glen Rd, Arkona, ON, Canada, Ontario</p>
+            <p>8685 Rock Glen Rd, Arkona, ON, Canada</p>
             <br></br>            
             <br></br>
             <h3>Store Hours</h3>

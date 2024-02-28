@@ -1,54 +1,67 @@
 .footer {
-    background-color: #6a5870; /* Replace with the exact color code from your brand */
+    background-color: #6a5870; /* Replace with your brand's purple color code */
     color: white;
-    padding: 2rem;
     display: flex;
     justify-content: space-between;
-    align-items: center;
+    padding: 1rem;
+    align-items: start;
+  }
+  
+  .footer-section {
+    flex: 1;
+    padding: 0 1rem;
     text-align: left;
   }
   
-  .footer-section h2,
-  .footer-section h3 {
-    margin: 0;
-    padding: 0.5rem 0;
+  .footer-section h2, .footer-section h3 {
+    margin: 0.5rem 0;
+    color: #fff;
+  }
+  
+  .footer-section .facebook-section {
+    order: 2;
   }
   
   .footer-section a {
-    color: #ddd; /* Lighter text color for links */
-    display: block; /* Each link on a new line */
-    margin-bottom: 0.5rem;
+    color: #ddd;
+    display: block;
+    margin: 0.5rem 0;
   }
   
   .footer-section a:hover {
-    text-decoration: underline; /* Assuming you want underline on hover */
+    color: #fff;
+    text-decoration: none;
   }
   
   .footer-button {
-    background-color: #deafa1; /* Your brand's pink color */
-    border: none;
-    color: white;
-    padding: 1rem 2rem;
+    background-color: #deafa1; /* Replace with your brand's pink color code */
+    color: #fff;
+    width: 90px;
+    padding: 0.5rem 1rem;
     border-radius: 2rem;
+    border: none;
     text-decoration: none;
     display: inline-block;
-    margin-top: 0.5rem;
+    text-align: center;
     transition: background-color 0.3s;
   }
   
   .footer-button:hover {
-    background-color: #bb8879; /* Darker pink color for hover */
+    background-color: #b08173; /* Darker shade for the hover state */
   }
   
-  /* Responsive layout for smaller screens */
+  /* Responsive adjustments */
   @media (max-width: 768px) {
     .footer {
       flex-direction: column;
-      text-align: center;
     }
   
     .footer-section {
       margin-bottom: 1rem;
+    }
+  
+    .footer-section:last-child {
+      margin-bottom: 0;
     }
   }
   

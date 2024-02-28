@@ -48,18 +48,18 @@ function App() {
       <div className="footer-section">
         <h2>Ongoing Living & Learning Inc</h2>
       </div>
-      <div className="footer-section">
+      <div className="footer-section facebook-section">
         <h3>Find us on Facebook</h3>
         <a href="https://www.facebook.com/cheer.2023">CHEER Facebook Page</a>
         <a href="https://www.facebook.com/familyconnectionscheer">CHEER Connections Facebook Page</a>
         <a href="https://www.facebook.com/people/Roxys-Mini-Golf-and-Cheer-Canteen/100057044577232/">CHEER Works Facebook Page</a>
+      </div>
+      <div className="footer-section contact-section">
         <h3>Contact Us</h3>
         <Link to="/contact" className="footer-button">Contact</Link>
       </div>
-      <div className="footer-section">
-        {/* Placeholder for other content */}
-      </div>
     </footer>
+        
 
       </div>
     </Router>

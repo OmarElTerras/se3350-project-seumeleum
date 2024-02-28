@@ -12,30 +12,26 @@ const Register = () => {
     const handleSubmit = (event) => {
         event.preventDefault();
         fetch('http://localhost:3000/api/register', {
-    method: 'POST',
-    headers: {
-        'Content-Type': 'application/json',
-    },
-    body: JSON.stringify({ username, email, password, newsletter }),
-})
-.then(response => {
-    if (!response.ok) {
-        throw new Error(`HTTP error! status: ${response.status}`);
-    }
-    return response.text().then(text => {
-        try {
-            return JSON.parse(text);
-        } catch {
-            throw new Error('Response was not valid JSON.');
-        }
-    });
-})        //.then(data => {
-          //  alert(`Registration successful! Verification link: ${data.verificationLink}`);
-            //console.log('Success:', data);
-            //navigate('/verify');
-        //})
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ username, email, password, newsletter }),
+        })
+        .then(response => {
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+            return response.json();
+        })
+        .then(data => {
+            alert('Registration successful! You are now registered.');
+            console.log('Success:', data);
+            navigate('/');
+        })
         .catch(error => {
             console.error('Registration error:', error);
+            alert('Registration failed. Please try again.');
         });
     };
 

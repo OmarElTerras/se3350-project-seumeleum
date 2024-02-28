@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import './Login.css';
 
 function LoginPage() {
   const [email, setEmail] = useState('');
@@ -21,26 +22,26 @@ function LoginPage() {
       if (response.ok) {
         const data = await response.json();
         console.log('Login successful:', data);
-    } else {
+      } else {
         try {
-            const errorData = await response.json();
-            setError(errorData.msg || 'An error occurred');
+          const errorData = await response.json();
+          setError(errorData.msg || 'An error occurred');
         } catch (jsonError) {
-            setError('Login failed due to server error');
+          setError('Login failed due to server error');
         }
+      }
+    } catch (error) {
+      console.error('Login error:', error);
+      setError('Failed to login');
+    } finally {
+      setLoading(false);
     }
-  } catch (error) {
-    console.error('Login error:', error);
-    setError('Failed to login');
-  } finally {
-    setLoading(false);
-  }
-};
+  };
 
   return (
-    <div>
+    <div className="login-container">
       <h2>Login</h2>
-      {error && <p style={{ color: 'red' }}>{error}</p>}
+      {error && <p className="error-message">{error}</p>}
       <form onSubmit={handleLogin}>
         <div>
           <label>Email:</label>

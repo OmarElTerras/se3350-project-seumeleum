@@ -9,14 +9,17 @@ const cors = require('cors');
 const fileUpload = require('express-fileupload');
 const nodemailer = require("nodemailer")
 
-const port = 3000
+const port = process.env.PORT || 8080; // Fallback to 8080 if PORT isn't set
 const router = express.Router();
 
 const app = express()
 app.use(cors());
 app.use(express.json())
 app.use(fileUpload())
-
+app.use(express.static(path.join(__dirname, '../client/build')));
+app.get('*', (req, res) => {
+    res.sendFile(path.join(__dirname, '../client/build/index.html'));
+  });
 const startServer = async () => {
     await connectDB();
 

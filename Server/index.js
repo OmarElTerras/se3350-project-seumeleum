@@ -102,7 +102,7 @@ router.post('/login', async (req, res) => {
         }
   
         // Determine the user's role and corresponding redirect path
-        let redirectPath = '/parent'; // Default path for 'parent'
+        let redirectPath = '/ParentPage'; // Default path for 'parent'
         if (user.isAdmin) {
             redirectPath = '/admin';
         } else if (user.isemployee) { // Placeholder check for 'isEmployee' logic

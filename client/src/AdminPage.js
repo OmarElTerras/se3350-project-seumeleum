@@ -1,17 +1,49 @@
 import React, { useState } from 'react';
-import Newsletter from './NewsletterSignup'; // Import the calendar management component
-import Calendar from './Calendar'; // Import the PDF upload component
+import Newsletter from './NewsletterSignup'; // Assuming this is the upload component
+import Calendar from './Calendar'; // Assuming this is the calendar management component
+import UsersList from './UserActivation'; // Import the UsersList component
+import './AdminPage.css'; // Import your CSS file
 
 function AdminDashboard() {
   const [activePage, setActivePage] = useState('calendar');
 
+  // Function to render the current active page content
+  const renderActivePage = () => {
+    switch (activePage) {
+      case 'calendar':
+        return <Calendar />;
+      case 'upload':
+        return <Newsletter />;
+      case 'users':
+        return <UsersList />;
+      default:
+        return <Calendar />; // Default to Calendar if somehow an unknown state is set
+    }
+  };
+
   return (
     <div className="admin-dashboard">
-      <nav>
-        <button onClick={() => setActivePage('calendar')}>Manage Calendar</button>
-        <button onClick={() => setActivePage('upload')}>Upload Newsletter</button>
+      <nav className="admin-navbar">
+        <button 
+          className={activePage === 'calendar' ? 'active' : ''} 
+          onClick={() => setActivePage('calendar')}
+        >
+          Manage Calendar
+        </button>
+        <button 
+          className={activePage === 'upload' ? 'active' : ''} 
+          onClick={() => setActivePage('upload')}
+        >
+          Upload Newsletter
+        </button>
+        <button 
+          className={activePage === 'users' ? 'active' : ''} 
+          onClick={() => setActivePage('users')}
+        >
+          User List
+        </button>
       </nav>
-      {activePage === 'calendar' ? <Calendar /> : <Newsletter />}
+      {renderActivePage()}
     </div>
   );
 }

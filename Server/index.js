@@ -341,4 +341,4 @@ router.put('/users/:id/toggleDeactivation', async (req, res) => {
       console.error('Error fetching subscribers:', error);
       res.status(500).send('Error processing your request.');
     }
-  });
+

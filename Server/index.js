@@ -156,7 +156,7 @@ router.post('/newsletter', async (req, res) => {
             console.log('Email sent: ' + info.response);
             res.send({ success: true, message: 'Email sent successfully.' });
           }
-        });
+        }); 
       });
     } catch (error) {
       console.error('Error fetching subscribers:', error);

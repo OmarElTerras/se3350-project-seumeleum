@@ -1,0 +1,296 @@
+const express = require('express')
+const path = require('path')
+const { connectDB, getDb } = require('./db')
+const bcrypt = require('bcryptjs');
+const jwt = require('jsonwebtoken');
+const User = require('./User');
+const crypto = require('crypto');
+const cors = require('cors');
+const fileUpload = require('express-fileupload');
+const nodemailer = require("nodemailer")
+const { ObjectId } = require('mongodb');
+const port = process.env.PORT || 3000; // Fallback to 8080 if PORT isn't set
+const router = express.Router();
+
+const app = express()
+app.use(cors());
+app.use(express.json())
+app.use(fileUpload())
+app.use(express.static(path.join(__dirname, '../client/build')));
+//app.get('*', (req, res) => {
+//    res.sendFile(path.join(__dirname, '../client/build/index.html'));
+//  });
+const startServer = async () => {
+    await connectDB();
+
+    app.use('/api', router);
+
+    app.listen(port, () => {
+        console.log(`Listening to Port ${port}`);
+    });
+};
+
+startServer();
+
+const transporter = nodemailer.createTransport({
+    service: 'gmail', 
+    auth: {
+      user: "CheerfulContact2@gmail.com",
+      pass: "xouq mjbd zrgr crnw",
+    },
+    tls: {
+      rejectUnauthorized: false
+    }
+  });
+
+db = connectDB()
+
+router.post('/register', async (req, res) => {
+    const db = getDb();
+    const usersCollection = db.collection('users');
+
+    try {
+        const { email, password, username, newsletter } = req.body;
+
+        const user = await usersCollection.findOne({ email });
+        if (user) {
+            return res.status(400).send('User already exists');
+        }
+
+        const salt = await bcrypt.genSalt(10);
+        const hashedPassword = await bcrypt.hash(password, salt);
+
+        const newUser = {
+            username,
+            email,
+            password: hashedPassword,
+            newsletter,
+            isEmailVerified: false,
+            isAdmin: false,
+            isdeactivated: true,
+            isemployeee: false,
+            isclient: false,
+        };
+
+        await usersCollection.insertOne(newUser);
+        res.status(201).json({ message: 'User registered successfully.' });
+    } catch (err) {
+        console.error(err.message);
+        res.status(500).json({ error: 'Server error' });
+    }
+});
+
+router.post('/login', async (req, res) => {
+  const { email, password } = req.body;
+  const db = getDb(); 
+  const usersCollection = db.collection('users');
+
+  try {
+      let user = await usersCollection.findOne({ email });
+      if (!user) {
+          return res.status(401).json({ msg: 'Invalid Credentials' });
+      }
+
+      const isMatch = await bcrypt.compare(password, user.password);
+      if (!isMatch) {
+          return res.status(401).json({ msg: 'Invalid Credentials' });
+      }
+
+      if (user.isdeactivated) {
+          return res.status(403).json({ msg: 'Account is deactivated. Please contact admin.' });
+      }
+
+
+      res.status(200).json({ msg: 'Login successful', user: { id: user._id, email: user.email, username: user.username } });
+
+  } catch (err) {
+      console.error(err.message);
+      res.status(500).json({ error: 'Server error' }); 
+  }
+});
+
+app.use('/api', router);
+
+
+router.post('/newsletter', async (req, res) => {
+    const db = getDb();
+    const usersCollection = db.collection('users');
+   
+    try {
+        // Fetch all users who have subscribed to the newsletter
+        const subscribers = await usersCollection.find({ newsletter: "Yes" }).toArray();
+        // Extract emails from the subscribers
+        const subscriberEmails = subscribers.map(subscriber => subscriber.email);
+   
+
+        console.log(subscriberEmails)
+        if (!req.files || Object.keys(req.files).length === 0) {
+            return res.status(400).send('No files were uploaded.');
+        }
+   
+        let uploadedFile = req.files.pdf;
+        let subject = req.body.subject; // Get the subject from the form data
+        let text = req.body.text;
+   
+        // Assuming you're using express-fileupload or similar middleware that loads the file into memory
+        const fileBuffer = uploadedFile.data; // This is the file content as a buffer
+   
+        let mailOptions = {
+            from: 'CheerfulContact2@gmail.com',
+            bcc: subscriberEmails, // Use the subscriber emails
+            subject: subject, // Use the subject from the form data
+            text: text, // Use the text from the form data
+            attachments: [
+                {
+                    filename: uploadedFile.name,
+                    content: fileBuffer,
+                }
+            ],
+        };
+   
+        transporter.sendMail(mailOptions, function (error, info) {
+            if (error) {
+                console.log(error);
+                res.status(500).send('Error sending email.');
+            } else {
+                console.log('Email sent: ' + info.response);
+                res.send({ success: true, message: 'Email sent successfully.' });
+            }
+        });
+    } catch (error) {
+        console.error('Error fetching subscribers:', error);
+        res.status(500).send('Error processing your request.');
+    }
+ });
+ 
+
+  router.post('/events', async (req, res) => {
+    const db = getDb();
+    const eventsCollection = db.collection('events');
+
+    try {
+        const { title, start, end } = req.body;
+
+        // Optional: Check if the event or a similar event already exists to avoid duplicates
+        // This step depends on your application's requirements
+
+        const newEvent = {
+            title,
+            start,
+            end,
+            createdAt: new Date(), // Optional: track when the event was created
+        };
+        await eventsCollection.insertOne(newEvent);
+
+        res.status(201).json({ message: 'Event added successfully.', event: newEvent });
+    } catch (err) {
+        console.error(err.message);
+        res.status(500).json({ error: 'Server error' });
+    }
+});
+
+router.get('/events', async (req, res) => {
+    const db = getDb();
+    const eventsCollection = db.collection('events');
+
+    try {
+        const events = await eventsCollection.find({}).toArray(); // Fetch all events, adjust query as needed
+        res.status(200).json(events);
+    } catch (err) {
+        console.error(err.message);
+        res.status(500).json({ error: 'Server error while fetching events' });
+    }
+});
+
+
+router.put('/events/:id', async (req, res) => {
+    const db = getDb();
+    const eventsCollection = db.collection('events');
+    const { id } = req.params;
+    const { title, start, end } = req.body;
+
+    try {
+        // Convert id to ObjectId since MongoDB uses ObjectId for _id by default
+        const objectId = new ObjectId(id);
+
+        // Update the event
+        const result = await eventsCollection.updateOne(
+            { _id: objectId },
+            { $set: { title, start, end } }
+        );
+
+        if (result.matchedCount === 0) {
+            // No document matched the query
+            res.status(404).send('Event not found');
+        } else {
+            // Document was updated
+            res.send('Event updated');
+        }
+    } catch (error) {
+        res.status(500).send('Error updating event');
+    }
+});
+
+  
+  // Delete an event
+  router.delete('/events/:id', async (req, res) => {
+    const db = getDb();
+    const eventsCollection = db.collection('events');
+    const { id } = req.params;
+
+    try {
+        // Assuming `id` is a string representation of MongoDB's ObjectId
+        const objectId = new ObjectId(id); // Convert string ID to MongoDB ObjectId
+
+        const deleteResult = await eventsCollection.deleteOne({ _id: objectId });
+
+        if (deleteResult.deletedCount === 0) {
+            // No document found with the given ID
+            res.status(404).send('Event not found');
+        } else {
+            // Document successfully deleted
+            console.log("Event deleted");
+            res.send('Event deleted');
+        }
+    } catch (error) {
+        res.status(500).send('Error deleting event');
+    }
+});
+
+router.get('/users', async (req, res) => {
+    const db = getDb(); // Assume getDb() gets your db connection
+    const usersCollection = db.collection('users');
+
+    try {
+        const users = await usersCollection.find({}, { projection: { password: 0 } }).toArray(); // Exclude passwordss
+        res.json(users);
+    } catch (error) {
+        console.error(error);
+        res.status(500).send('Error retrieving users.');
+    }
+});
+
+
+router.put('/users/:id/toggleDeactivation', async (req, res) => {
+    const db = getDb();
+    const usersCollection = db.collection('users');
+    const { id } = req.params;
+
+    try {
+        const result = await usersCollection.updateOne(
+            { _id: new ObjectId(id) },
+            { $set: { isdeactivated: req.body.isdeactivated } }
+        );
+
+        if (result.modifiedCount === 0) {
+            return res.status(404).send('User not found or no changes made.');
+        }
+
+        res.send('User updated successfully.');
+    } catch (error) {
+        console.error(error);
+        res.status(500).send('Error updating user status.');
+    }
+});
+
+

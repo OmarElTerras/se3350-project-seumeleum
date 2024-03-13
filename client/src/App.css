@@ -1,0 +1,61 @@
+/* Use the color palette extracted from the PNG file for styling */
+:root {
+  --black: #000000;
+  --olive-drab: #647249;
+  --purple-gray: #6a5870;
+  --pale-pink: #deafa1;
+  --terra-cotta: #db7859;
+  --champagne: #f4ecdc;
+}
+
+/* General App styling */
+.App {
+  font-family: 'Arial', sans-serif;
+  color: var(--black);
+  background-color: var(--champagne);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.home-footer {
+  background-color: var(--purple); /* Purple background for footer */
+  display: flex; /* Use flexbox for alignment */
+  align-items: center; /* Center items vertically */
+  justify-content: center; /* Center items horizontally */
+  padding: 1rem; /* Add padding for spacing */
+  text-align: center; /* Center text */
+}
+
+.home-footer p {
+  color: var(--champagne); /* Champagne color text */
+  margin-right: 200px; /* Add some space between the text and the button */
+  font-size: 1.2rem; /* Adjust the size as needed */
+  font-family: 'Montserrat', sans-serif; /* Font styling */
+}
+
+.contact-button {
+  background-color: var(--button-donate); /* Use the donate button color */
+  color: white; /* Text color */
+  border-radius: 5px; /* Rounded corners */
+  box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2); /* Shadow effect */
+  padding: 10px 20px; /* Padding inside the button */
+  font-size: 1.1rem; /* Font size */
+  border: none; /* No border */
+  cursor: pointer; /* Cursor to pointer */
+  transition: background-color 0.3s ease; /* Transition for hover effect */
+  font-family: 'Montserrat', sans-serif; /* Font styling */
+}
+
+.contact-button:hover {
+  background-color: #b5887a; /* Darker shade for hover */
+}
+
+.main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+
+/* Other styles will be added here. Each component will have its own CSS module for scoped styling. */

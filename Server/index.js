@@ -9,7 +9,7 @@ const cors = require('cors');
 const fileUpload = require('express-fileupload');
 const nodemailer = require("nodemailer")
 
-const port = process.env.PORT || 8080; // Fallback to 8080 if PORT isn't set
+const port = process.env.PORT || 3000; // Fallback to 8080 if PORT isn't set
 const router = express.Router();
 
 const app = express()

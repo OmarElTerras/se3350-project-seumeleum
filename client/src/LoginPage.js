@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom'; // Import useNavigate
 import './Login.css';
 
 function LoginPage() {
@@ -7,13 +8,15 @@ function LoginPage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
+  const navigate = useNavigate(); // Initialize the useNavigate hook
+
   const handleLogin = async (e) => {
     e.preventDefault();
     setLoading(true);
     setError('');
 
     try {
-      const response = await fetch('/api/login', {
+      const response = await fetch('http://localhost:3000/api/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, password }),
@@ -22,6 +25,8 @@ function LoginPage() {
       if (response.ok) {
         const data = await response.json();
         console.log('Login successful:', data);
+        // Use the navigate function here with the redirectPath from response
+        navigate(data.redirectPath); // Redirect user based on the server response
       } else {
         try {
           const errorData = await response.json();

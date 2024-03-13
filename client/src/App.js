@@ -17,6 +17,11 @@ function App() {
   useEffect(() => {
     document.title = "CHEER"; // This sets the tab title
   }, []);
+
+  const handleDonateClick = () => {
+    window.location.href = 'https://www.canadahelps.org/en/pages/olli-cheer/';
+  };
+
   return (
     <Router>
       <div className="App">
@@ -26,9 +31,9 @@ function App() {
           <Link to="/"><button className="home-button-header">Home</button></Link>
           <Link to="/login"><button className="login-button-header">User Login</button></Link>
           <Link to="/register"><button className="signup-button-header">Sign Up</button></Link>
-          <button className="donate-button-header">Donate</button>
+          <button className="donate-button-header" onClick={handleDonateClick}>Donate</button>
         </header>
-        <div className="main-content"> {/* This div wraps around Routes to allow flex styling */}
+        <div className="main-content"> 
           <Routes>
             <Route path="/about" element={<AboutPage />} />
             <Route path="/contact" element={<ContactForm />} />

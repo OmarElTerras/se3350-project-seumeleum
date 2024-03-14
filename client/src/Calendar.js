@@ -13,6 +13,7 @@ function DemoApp() {
   const [isModalOpen, setModalOpen] = useState(false);
   const [isEditModalOpen, setEditModalOpen] = useState(false);
   const [selectedEvent, setSelectedEvent] = useState(null);
+  
 
   const fetchEvents = async () => {
     const response = await fetch('http://localhost:3000/api/events');
@@ -25,6 +26,7 @@ function DemoApp() {
   }, []);
 
   const handleDateClick = (arg) => {
+    console.log(arg.dateStr)
     setModalOpen({ date: arg.dateStr });
   };
 
@@ -76,14 +78,17 @@ function DemoApp() {
     closeModal();
   };
 
-  const deleteEventInDatabase = async (id) => {
-    await fetch(`http://localhost:3000/api/events/${id}`, {
-      method: 'DELETE',
+  const deleteEventInDatabase = async (event) => {
+    const { title, start, end } = event;
+    await fetch('http://localhost:3000/api/events', {
+        method: 'DELETE', // Using POST as a workaround
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ title, start, end }),
     });
-  };
+};
 
-  const deleteEvent = async (id) => {
-    await deleteEventInDatabase(id);
+  const deleteEvent = async () => {
+    await deleteEventInDatabase(selectedEvent);
     fetchEvents()
     closeModal();
   };

@@ -49,7 +49,7 @@ function UsersList() {
                             <td>{user.newsletter === "Yes" ? 'Yes' : 'No'}</td>
                             <td>{user.isdeactivated ? 'True' : 'False'}</td>
                             <td>
-                                <button onClick={() => toggleDeactivation(user._id, user.isdeactivated)}>
+                                <button  className="d-button" onClick={() => toggleDeactivation(user._id, user.isdeactivated)}>
                                     Toggle Deactivation
                                 </button>
                             </td>

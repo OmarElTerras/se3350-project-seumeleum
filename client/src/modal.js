@@ -1,9 +1,31 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 
 function Modal({ isOpen, onClose, onSave, date }) {
+  const appendTimeIfNeeded = (baseDate, time) => {
+    return baseDate.includes('T') ? baseDate.substring(0, 16) : baseDate + 'T' + time;
+  };
+
   const [title, setTitle] = useState('');
-  const [startTime, setStartTime] = useState(date + 'T00:00');
-  const [endTime, setEndTime] = useState(date + 'T01:00');
+  const [startTime, setStartTime] = useState(() => appendTimeIfNeeded(date, '00:00'));
+  const [endTime, setEndTime] = useState(() => appendTimeIfNeeded(date, '01:00'));
+  const [errorMessage, setErrorMessage] = useState(''); // State to hold the error message
+
+  // Ensure that startTime and endTime are updated if the date prop changes
+  useEffect(() => {
+    setStartTime(appendTimeIfNeeded(date, '00:00'));
+    setEndTime(appendTimeIfNeeded(date, '01:00'));
+  }, [date]);
+
+
+
+  const handleSaveClick = () => {
+    if (new Date(startTime) >= new Date(endTime)) {
+      setErrorMessage('End time must be later than start time.'); // Set the error message
+      return; // Prevent onSave from being called
+    }
+    onSave(title, startTime, endTime);
+    setErrorMessage(''); // Clear any error message on successful save
+  };
 
   return (
     <div style={styles.overlay}>
@@ -19,22 +41,28 @@ function Modal({ isOpen, onClose, onSave, date }) {
         <input
           type="datetime-local"
           value={startTime}
-          onChange={(e) => setStartTime(e.target.value)}
+          onChange={(e) => {
+            setErrorMessage(''); // Clear error message when changing time
+            setStartTime(e.target.value);
+          }}
           style={styles.input}
         />
         <input
           type="datetime-local"
           value={endTime}
-          onChange={(e) => setEndTime(e.target.value)}
+          onChange={(e) => {
+            setErrorMessage(''); // Clear error message when changing time
+            setEndTime(e.target.value);
+          }}
           style={styles.input}
         />
-        <button onClick={() => onSave(title, startTime, endTime)} style={styles.button}>Save</button>
+        {errorMessage && <p style={{color: 'red', textAlign: 'center', fontSize:"13px" }}>{errorMessage}</p>}
+        <button onClick={handleSaveClick} style={styles.button}>Save</button>
         <button onClick={onClose} style={styles.button}>Cancel</button>
       </div>
     </div>
   );
 }
-
 const styles = {
   overlay: {
     position: 'fixed',
@@ -67,7 +95,11 @@ const styles = {
     borderRadius: '4px',
     border: 'none',
     cursor: 'pointer',
-  }
+    backgroundColor: "#6a5870",
+    fontfamily: 'Montserrat', // Added the sans-serif as a fallback
+    fontSize: '0.95rem', // Updated font size
+    color: 'var(--champagne)', // Using CSS variable for color
+  },
 };
 
 export default Modal;

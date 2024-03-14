@@ -234,19 +234,19 @@ router.put('/events/:id', async (req, res) => {
 
   
   // Delete an event
-  router.delete('/events/:id', async (req, res) => {
+  router.delete('/events', async (req, res) => {
     const db = getDb();
     const eventsCollection = db.collection('events');
-    const { id } = req.params;
+    
+    // Extract title, start, and end from query parameters
+    const { title, start, end } = req.body;
 
     try {
-        // Assuming `id` is a string representation of MongoDB's ObjectId
-        const objectId = new ObjectId(id); // Convert string ID to MongoDB ObjectId
-
-        const deleteResult = await eventsCollection.deleteOne({ _id: objectId });
+        // Query to match event by title, start, and end
+        const deleteResult = await eventsCollection.deleteOne({title: title, start: start.substring(0, 16), end: end.substring(0, 16)});
 
         if (deleteResult.deletedCount === 0) {
-            // No document found with the given ID
+            // No document found matching the criteria
             res.status(404).send('Event not found');
         } else {
             // Document successfully deleted
@@ -254,9 +254,11 @@ router.put('/events/:id', async (req, res) => {
             res.send('Event deleted');
         }
     } catch (error) {
+        console.error(error);
         res.status(500).send('Error deleting event');
     }
 });
+
 
 router.get('/users', async (req, res) => {
     const db = getDb(); // Assume getDb() gets your db connection

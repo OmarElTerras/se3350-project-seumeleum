@@ -8,6 +8,7 @@ import Register from './Register';
 import EmojiLogin from './EmojiLogin';
 import Calendar from './Calendar';
 import AdminP from "./AdminPage"
+import ParentPage from "./ParentPage"
 import './App.css'; // Make sure this file exists and is in the same directory as App.js
 import './ContactUs.css';
 import './Footer.css'; // Make sure you link the CSS file
@@ -17,6 +18,11 @@ function App() {
   useEffect(() => {
     document.title = "CHEER"; // This sets the tab title
   }, []);
+
+  const handleDonateClick = () => {
+    window.location.href = 'https://www.canadahelps.org/en/pages/olli-cheer/';
+  };
+
   return (
     <Router>
       <div className="App">
@@ -26,9 +32,9 @@ function App() {
           <Link to="/"><button className="home-button-header">Home</button></Link>
           <Link to="/login"><button className="login-button-header">User Login</button></Link>
           <Link to="/register"><button className="signup-button-header">Sign Up</button></Link>
-          <button className="donate-button-header">Donate</button>
+          <button className="donate-button-header" onClick={handleDonateClick}>Donate</button>
         </header>
-        <div className="main-content"> {/* This div wraps around Routes to allow flex styling */}
+        <div className="main-content"> 
           <Routes>
             <Route path="/about" element={<AboutPage />} />
             <Route path="/contact" element={<ContactForm />} />
@@ -36,7 +42,8 @@ function App() {
             <Route path="/emoji-login" element={<EmojiLogin />} />
             <Route path="/register" element={<Register/>}/> 
             <Route path="/Calendar" element={<Calendar/>}/> 
-            <Route path="/Admin" element={<AdminP/>}/>   
+            <Route path="/Admin" element={<AdminP/>}/>  
+            <Route path="/ParentPage" element={<ParentPage />} /> 
             <Route path="/" element={<HomePage />} />
           </Routes>
         </div>

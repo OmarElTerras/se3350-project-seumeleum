@@ -69,7 +69,7 @@ router.post('/register', async (req, res) => {
             isEmailVerified: false,
             isAdmin: false,
             isdeactivated: true,
-            isemployeee: false,
+            isemployee: false,
             isclient: false,
         };
 
@@ -82,33 +82,49 @@ router.post('/register', async (req, res) => {
 });
 
 router.post('/login', async (req, res) => {
-  const { email, password } = req.body;
-  const db = getDb(); 
-  const usersCollection = db.collection('users');
-
-  try {
-      let user = await usersCollection.findOne({ email });
-      if (!user) {
-          return res.status(401).json({ msg: 'Invalid Credentials' });
-      }
-
-      const isMatch = await bcrypt.compare(password, user.password);
-      if (!isMatch) {
-          return res.status(401).json({ msg: 'Invalid Credentials' });
-      }
-
-      if (user.isdeactivated) {
-          return res.status(403).json({ msg: 'Account is deactivated. Please contact admin.' });
-      }
-
-
-      res.status(200).json({ msg: 'Login successful', user: { id: user._id, email: user.email, username: user.username } });
-
-  } catch (err) {
-      console.error(err.message);
-      res.status(500).json({ error: 'Server error' }); 
-  }
-});
+    const { email, password } = req.body;
+    const db = getDb(); 
+    const usersCollection = db.collection('users');
+  
+    try {
+        let user = await usersCollection.findOne({ email });
+        if (!user) {
+            return res.status(401).json({ msg: 'Invalid Credentials' });
+        }
+  
+        const isMatch = await bcrypt.compare(password, user.password);
+        if (!isMatch) {
+            return res.status(401).json({ msg: 'Invalid Credentials' });
+        }
+  
+        if (user.isdeactivated) {
+            return res.status(403).json({ msg: 'Account is deactivated. Please contact admin.' });
+        }
+  
+        // Determine the user's role and corresponding redirect path
+        let redirectPath = '/ParentPage'; // Default path for 'parent'
+        if (user.isAdmin) {
+            redirectPath = '/admin';
+        } else if (user.isemployee) { // Placeholder check for 'isEmployee' logic
+            redirectPath = '/employee'; // You will need to implement this page
+        } // Add more else if conditions as needed for other roles
+  
+        res.status(200).json({ 
+          msg: 'Login successful', 
+          user: { 
+            id: user._id, 
+            email: user.email, 
+            username: user.username 
+          },
+          redirectPath // Include the redirect path in the response
+        });
+  
+    } catch (err) {
+        console.error(err.message);
+        res.status(500).json({ error: 'Server error' }); 
+    }
+  });
+  
 
 app.use('/api', router);
 

@@ -9,6 +9,7 @@ import EmojiLogin from './EmojiLogin';
 import Calendar from './Calendar';
 import AdminP from "./AdminPage"
 import ParentPage from "./ParentPage"
+import EmployeePage from './EmployeePage';
 import './App.css'; // Make sure this file exists and is in the same directory as App.js
 import './ContactUs.css';
 import './Footer.css'; // Make sure you link the CSS file
@@ -44,6 +45,7 @@ function App() {
             <Route path="/Calendar" element={<Calendar/>}/> 
             <Route path="/Admin" element={<AdminP/>}/>  
             <Route path="/ParentPage" element={<ParentPage />} /> 
+            <Route path="/EmployeePage" element={<EmployeePage />}/>
             <Route path="/" element={<HomePage />} />
           </Routes>
         </div>

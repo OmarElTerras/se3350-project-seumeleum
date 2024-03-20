@@ -104,9 +104,9 @@ router.post('/login', async (req, res) => {
         // Determine the user's role and corresponding redirect path
         let redirectPath = '/ParentPage'; // Default path for 'parent'
         if (user.isAdmin) {
-            redirectPath = '/admin';
+            redirectPath = '/AdminPage';
         } else if (user.isemployee) { // Placeholder check for 'isEmployee' logic
-            redirectPath = '/employee'; // You will need to implement this page
+            redirectPath = '/EmployeePage'; // You will need to implement this page
         } // Add more else if conditions as needed for other roles
   
         res.status(200).json({ 
@@ -179,7 +179,44 @@ router.post('/newsletter', async (req, res) => {
         res.status(500).send('Error processing your request.');
     }
  });
- 
+
+ router.post('/hours', async (req, res) => {
+    const db = getDb();
+    const hoursCollection = db.collection('hours');
+
+    try {
+        const { employeeId, clockIn, clockOut } = req.body;
+
+        const hoursWorked = (new Date(clockOut) - new Date(clockIn)) / 3600000;
+
+        const record = {
+            employeeId,
+            clockIn: new Date(clockIn),
+            clockOut: new Date(clockOut),
+            hoursWorked
+        };
+
+        await hoursCollection.insertOne(record);
+        res.status(201).json({ message: 'Hours recorded successfully.', record });
+    } catch (err) {
+        console.error(err.message);
+        res.status(500).json({ error: 'Server error' });
+    }
+});
+
+ router.get('/hours/:employeeId', async (req, res) => {
+    const db = getDb();
+    const hoursCollection = db.collection('hours');
+    const { employeeId } = req.params;
+
+    try {
+        const records = await hoursCollection.find({ employeeId }).toArray();
+        res.status(200).json(records);
+    } catch (err) {
+        console.error(err.message);
+        res.status(500).json({ error: 'Server error while fetching records' });
+    }
+});
 
   router.post('/events', async (req, res) => {
     const db = getDb();
@@ -274,7 +311,7 @@ router.put('/events/:id', async (req, res) => {
         res.status(500).send('Error deleting event');
     }
 });
-
+ 
 
 router.get('/users', async (req, res) => {
     const db = getDb(); // Assume getDb() gets your db connection

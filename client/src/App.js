@@ -10,6 +10,11 @@ import Calendar from './Calendar';
 import AdminP from "./AdminPage"
 import ParentPage from "./ParentPage"
 import EmployeePage from './EmployeePage';
+import ClientPage from './ClientPage';
+import GamesPage from './GamesPage';
+import ChatPage from './ChatPage';
+import Connect4 from './connect4';
+import 'bootstrap/dist/css/bootstrap.min.css';
 import './App.css'; // Make sure this file exists and is in the same directory as App.js
 import './ContactUs.css';
 import './Footer.css'; // Make sure you link the CSS file
@@ -43,9 +48,13 @@ function App() {
             <Route path="/emoji-login" element={<EmojiLogin />} />
             <Route path="/register" element={<Register/>}/> 
             <Route path="/Calendar" element={<Calendar/>}/> 
-            <Route path="/Admin" element={<AdminP/>}/>  
+            <Route path="/Admin" element={<AdminP/>}/>
+            <Route path="/ClientPage" element={<ClientPage/>}/>  
             <Route path="/ParentPage" element={<ParentPage />} /> 
             <Route path="/EmployeePage" element={<EmployeePage />}/>
+            <Route path="/games" element={<GamesPage />}/>
+            <Route path="/chat" element={<ChatPage />}/>
+            <Route path="/connect4" element={<Connect4 />}/>
             <Route path="/" element={<HomePage />} />
           </Routes>
         </div>

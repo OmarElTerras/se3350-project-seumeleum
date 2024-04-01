@@ -1,3 +1,4 @@
+require('dotenv').config();
 const express = require('express')
 const path = require('path')
 const { connectDB, getDb } = require('./db')
@@ -9,6 +10,12 @@ const cors = require('cors');
 const fileUpload = require('express-fileupload');
 const nodemailer = require("nodemailer")
 const { ObjectId } = require('mongodb');
+const multer = require('multer');
+const fs = require("fs")
+
+
+const upload = multer({ storage: multer.memoryStorage() });
+
 
 const port = process.env.PORT || 3000; // Fallback to 8080 if PORT isn't set
 const router = express.Router();
@@ -151,7 +158,7 @@ router.post('/newsletter', async (req, res) => {
    
         // Assuming you're using express-fileupload or similar middleware that loads the file into memory
         const fileBuffer = uploadedFile.data; // This is the file content as a buffer
-   
+        
         let mailOptions = {
             from: 'CheerfulContact2@gmail.com',
             bcc: subscriberEmails, // Use the subscriber emails
@@ -350,54 +357,58 @@ router.put('/users/:id/toggleDeactivation', async (req, res) => {
 });
 
 
-router.post('/newsletter', async (req, res) => {
-    const db = getDb();
-    const usersCollection = db.collection('users');
-  
+
+
+
+router.post('/upload/:name', async (req, res) => {
     try {
-      // Fetch all users who have subscribed to the newsletter
-      const subscribers = await usersCollection.find({ newsletter: true }).toArray();
-  
-      // Extract emails from the subscribers
-      const subscriberEmails = subscribers.map(subscriber => subscriber.email);
-  
-      if (!req.files || Object.keys(req.files).length === 0) {
-        return res.status(400).send('No files were uploaded.');
-      }
-  
-      let uploadedFile = req.files.pdf;
-      let subject = req.body.subject; // Get the subject from the form data
-      let text = req.body.text;
-  
-      // Use the mv() method to place the file somewhere on your server
-      const filePath = uploadedFile.name;
-      uploadedFile.mv(filePath, function (err) {
-        if (err) {
-          return res.status(500).send(err);
+        if (!req.files || !req.files.form) {
+            return res.status(400).send('No file uploaded.');
         }
-  
-        let mailOptions = {
-          from: 'CheerfulContact2@gmail.com',
-          Bcc: subscriberEmails, // Use the subscriber emails
-          subject: subject, // Use the subject from the form data
-          text: text, // Use the text from the form data
-          attachments: [
-            { path: filePath }
-          ],
-        };
-  
-        transporter.sendMail(mailOptions, function (error, info) {
-          if (error) {
-            console.log(error);
-            res.status(500).send('Error sending email.');
-          } else {
-            console.log('Email sent: ' + info.response);
-            res.send({ success: true, message: 'Email sent successfully.' });
-          }
-        });
-      });
+
+        const originalname = req.params.name;
+        const buffer = req.files.form.data;
+        const db = getDb();
+        const collection = db.collection('forms');
+
+        // Find document with the same name
+        const existingDocument = await collection.findOne({ name: originalname });
+        console.log(existingDocument)
+        if (existingDocument) {
+            // Update existing document
+            await collection.updateOne({ name: originalname }, { $set: { docxFile: buffer } });
+            res.send(`File updated successfully as ${originalname}`);
+        } else {
+            // Insert new document
+            await collection.insertOne({ name: originalname, docxFile: buffer });
+            res.send(`File uploaded successfully as ${originalname}`);
+        }
     } catch (error) {
-      console.error('Error fetching subscribers:', error);
-      res.status(500).send('Error processing your request.');
+        console.error('Error uploading the file:', error);
+        res.status(500).send('Error uploading the file');
     }
-  });
+});
+
+
+router.get('/forms', async (req, res) => {
+    const db = getDb();
+    const collection = db.collection('forms');
+
+    try {
+        const forms = await collection.find({}).toArray();
+        
+        if (forms.length > 0) {
+            // Process each form to handle the binary data correctly
+            forms.map(form => {
+                form.docxFile=form.docxFile.buffer
+            });
+            res.json(forms);
+        } else {
+            res.status(404).send('No forms available');
+        }
+    } catch (error) {
+        console.error('Failed to retrieve forms:', error);
+        res.status(500).send('Error retrieving form data');
+    }
+});
+

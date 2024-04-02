@@ -34,13 +34,12 @@ const GamesPage = () => {
                 <Carousel prevIcon={<span className="carousel-control-prev-icon" style={{color: 'red'}}></span>} nextIcon={<span className="carousel-control-next-icon" style={{fill: 'red'}}></span>}>
                     {gameImages.map((gameImage) => (
                         <Carousel.Item key={gameImage.game}>
-                            <a href={`/${gameImage.game}`}>
                                 <img
                                     className="d-block mx-auto"
                                     src={gameImage.image}
                                     alt={gameImage.game}
                                 />
-                            </a>
+                           
                             <Carousel.Caption>
                                 <button id="play-game" onClick={() => {
                                     handleGameSelection(gameImage.game);

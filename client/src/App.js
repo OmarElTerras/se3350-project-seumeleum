@@ -14,6 +14,7 @@ import ClientPage from './ClientPage';
 import GamesPage from './GamesPage';
 import ChatPage from './ChatPage';
 import Connect4 from './connect4';
+import Form from "./formbuilder"
 import 'bootstrap/dist/css/bootstrap.min.css';
 import './App.css'; // Make sure this file exists and is in the same directory as App.js
 import './ContactUs.css';
@@ -39,10 +40,12 @@ function App() {
           <Link to="/login"><button className="login-button-header">User Login</button></Link>
           <Link to="/register"><button className="signup-button-header">Sign Up</button></Link>
           <button className="donate-button-header" onClick={handleDonateClick}>Donate</button>
+
         </header>
         <div className="main-content"> 
           <Routes>
             <Route path="/about" element={<AboutPage />} />
+            <Route path="/form" element={<Form />} />
             <Route path="/contact" element={<ContactForm />} />
             <Route path="/login" element={<LoginPage />} />
             <Route path="/emoji-login" element={<EmojiLogin />} />

@@ -476,3 +476,16 @@ router.get('/getClients/:username', async (req, res) => {
 router.get('/usercheck',(req,res)=>{
     res.json(loggedinuser)
 })
+
+// POST endpoint to add a review
+router.post('/add-review', async (req, res) => {
+    try {
+      const reviewsCollection = (await db).collection('reviews');
+      const review = req.body; // Assuming review is sent in the body of the POST request
+      const result = await reviewsCollection.insertOne(review);
+      res.status(201).send(result);
+    } catch (error) {
+      console.error("Failed to add review", error);
+      res.status(500).send({ message: "Failed to add review" });
+    }
+  });

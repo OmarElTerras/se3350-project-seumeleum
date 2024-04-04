@@ -356,10 +356,6 @@ router.put('/users/:id/toggleDeactivation', async (req, res) => {
     }
 });
 
-
-
-
-
 router.post('/upload/:name', async (req, res) => {
     try {
         if (!req.files || !req.files.form) {

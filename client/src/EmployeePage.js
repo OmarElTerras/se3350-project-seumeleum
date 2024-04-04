@@ -1,19 +1,16 @@
 import React, { useState, useEffect } from 'react';
-import FullCalendar from '@fullcalendar/react';
-import dayGridPlugin from '@fullcalendar/daygrid';
-import timeGridPlugin from '@fullcalendar/timegrid';
+import DemoApp from './CalenderEmp'
 
 function EmployeePage() {
   const [currentPage, setCurrentPage] = useState('clockInClockOut');
-  const [events, setEvents] = useState([]);
   const [clockInTime, setClockInTime] = useState(null);
   const [clockOutTime, setClockOutTime] = useState(null);
   const [elapsedTime, setElapsedTime] = useState('');
   const [hoursRecords, setHoursRecords] = useState([]);
+
   const employeeId = '12345'; // Ensure this matches the format expected by your backend.
 
   useEffect(() => {
-    fetchEvents();
     fetchHours(employeeId);
   }, []);
 
@@ -64,13 +61,10 @@ function EmployeePage() {
     }
   };
 
-  const fetchEvents = async () => {
-    setEvents([
-      { title: 'Meeting', start: new Date().toISOString(), end: new Date().toISOString() }
-    ]);
-  };
+
 
   const navigate = (page) => {
+    setCurrentPage(page.toLowerCase());
     setCurrentPage(page);
   };
 
@@ -82,17 +76,7 @@ function EmployeePage() {
       </div>
       
       {currentPage === 'calendar' && (
-        <FullCalendar
-          plugins={[dayGridPlugin, timeGridPlugin]}
-          initialView="dayGridMonth"
-          headerToolbar={{
-            left: 'prev,next today',
-            center: 'title',
-            right: 'dayGridMonth,timeGridWeek,timeGridDay'
-          }}
-          events={events}
-          editable={false}
-        />
+        <DemoApp />
       )}
 
       {currentPage === 'clockInClockOut' && (

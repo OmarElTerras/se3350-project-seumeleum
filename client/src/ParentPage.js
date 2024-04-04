@@ -1,27 +1,71 @@
-import React, { useState } from 'react';
-import FormsManager from './parentforn'; // Import the FormsManager component
-
+import React, { useState, useEffect } from 'react';
+import FormsManager from './parentforn'; // Ensure correct file name
+import ClientAdd from './clientadd'
 
 function ParentPage() {
   const [activePage, setActivePage] = useState('calendar');
+  const [user, setUser] = useState(null);
+  const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchUserStatus = async () => {
+      setIsLoading(true);
+      try {
+        const response = await fetch('http://localhost:3000/api/usercheck'); // Adjust URL as needed
+        const userData = await response.json();
+        console.log(userData.isdeactivated)
+        if (Object.keys(userData).length !== 0 && !userData.isdeactivated) {
+          setUser(userData);
+        } else {
+          setUser(null);
+        }
+      } catch (error) {
+        console.error('Failed to fetch user status:', error);
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
+    fetchUserStatus();
+  }, []);
 
   // Function to render the current active page content
   const renderActivePage = () => {
-    switch (activePage) {
-      case 'forms':
-        return <FormsManager />;
+    // Check if the user data is loaded and user is activated
+    if (!isLoading && user) {
+      switch (activePage) {
+        case 'forms':
+          return <FormsManager />;
+        case 'client':
+            return <ClientAdd />;
+        // Include other cases as needed
+        default:
+          return <FormsManager />; // Default case
+      }
+    } else if (!isLoading && !user) {
+      // User data not available or deactivated
+      return <p>User data not available or account is deactivated.</p>;
     }
+    // Loading state
+    return <p>Loading...</p>;
   };
 
   return (
     <div className="admin-dashboard">
       <nav className="admin-navbar">
-        <button // New button for forms manager
-          className={activePage === 'forms' ? 'active' : ''} 
+        <button
+          className={activePage === 'forms' ? 'active' : ''}
           onClick={() => setActivePage('forms')}
         >
           Forms Manager
         </button>
+        <button
+          className={activePage === 'client' ? 'active' : ''}
+          onClick={() => setActivePage('client')}
+        >
+          Add Loved One
+        </button>
+
       </nav>
       {renderActivePage()}
     </div>
@@ -29,8 +73,3 @@ function ParentPage() {
 }
 
 export default ParentPage;
-
-
-
-
-

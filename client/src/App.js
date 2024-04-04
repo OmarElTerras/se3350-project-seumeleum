@@ -36,11 +36,15 @@ function App() {
         <header className="home-header">
           <img src="./1.png" alt="Company Logo" className="company-logo" />
           <h1 className="header-title">Ongoing Living & Learning Inc.</h1>
-          <Link to="/"><button className="home-button-header">Home</button></Link>
-          <Link to="/login"><button className="login-button-header">User Login</button></Link>
-          <Link to="/register"><button className="signup-button-header">Sign Up</button></Link>
-          <button className="donate-button-header" onClick={handleDonateClick}>Donate</button>
+          <Link to="/"><button className="home-button-header" ><img src= "./h.png" alt="Login" className="sign-icon" /> Home </button></Link>
+          <Link to="/login"><button className="login-button-header"><img src= "./loginpic.png" alt="Login" className="login-icon2" /> User Login</button></Link>
 
+
+          <Link to="/register"><button className="signup-button-header"><img src= "./sign.png" alt="Login" className="sign-icon" />Sign Up</button></Link>
+<button className="donate-button-header" onClick={handleDonateClick}>
+  <img src= "./donate.png" alt="Donate" className="donate-icon" />
+  Donate
+</button>
         </header>
         <div className="main-content"> 
           <Routes>
@@ -74,11 +78,11 @@ function App() {
         <a href="https://www.facebook.com/people/Roxys-Mini-Golf-and-Cheer-Canteen/100057044577232/">CHEER Works Facebook Page</a>
       </div>
       <div className="footer-section contact-section">
-        <h3>Contact Us</h3>
-        <Link to="/contact" className="footer-button">Contact</Link>
-      </div>
+        <h3>Contact Us</h3> 
+<Link to="/contact" className="footer-button">
+  <img src="./contact.png"alt="Contact"className="contact-icon"/>Contact
+</Link></div>
     </footer>
-        
 
       </div>
     </Router>

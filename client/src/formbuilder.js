@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
-
 import mammoth from 'mammoth/mammoth.browser';
+import "./forms.css"
 
 // Predefined forms with a minimal structure. 
 // Could be extended with more properties as required.
@@ -17,7 +17,6 @@ function App() {
     const [selectedFiles, setSelectedFiles] = useState({});
     const [htmlContent, setHtmlContent] = useState('');
 
-
     const fetchFormDetails = async () => {
         try {
             const response = await fetch('http://localhost:3000/api/forms');
@@ -33,10 +32,8 @@ function App() {
     };
 
     useEffect(() => {
-        // Fetch form details from the backend when the component mounts
         fetchFormDetails();
     }, []);
-
 
     const handleFileChange = (event, formName) => {
         setSelectedFiles({
@@ -44,6 +41,7 @@ function App() {
             [formName]: event.target.files[0],
         });
     };
+
     const handleUpload = async (formName) => {
         const file = selectedFiles[formName];
         if (!file) {
@@ -51,7 +49,7 @@ function App() {
             return;
         }
         const formData = new FormData();
-        console.log(file)
+        console.log(file);
         formData.append('form', file);
         formData.append('name', formName);
         try {
@@ -60,78 +58,67 @@ function App() {
                 body: formData,
             });
             const result = await response.text();
-            fetchFormDetails()
+            fetchFormDetails();
             alert(result);
         } catch (error) {
             console.log('Error uploading the file', error);
             alert('Error uploading the file');
         }
     };
+
     const downloadDocxFile = () => {
-        // Convert Buffer data to Uint8Array
         const uint8Array = new Uint8Array(forms[0].additionalData.data);
-        
-        // Create Blob from Uint8Array
         const blob = new Blob([uint8Array], { type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' });
-        
-        // Create URL for Blob
         const url = URL.createObjectURL(blob);
-        
-        // Create a link element
         const link = document.createElement('a');
         link.href = url;
         link.download = 'document.docx';
-        
-        // Trigger download
         document.body.appendChild(link);
         link.click();
-        
-        // Clean up
         document.body.removeChild(link);
         URL.revokeObjectURL(url);
     };
 
-    const convertDocxToHtml = async (formname) => {
+    const convertDocxToHtml = async (formName) => {
         try {
-            // Convert Buffer data to ArrayBuffer
-
-            const index = forms.findIndex(form => form.name === formname);
-            console.log(forms[index].additionalData)
-            if(Object.keys(forms[index].additionalData).length !== 0){
-            const arrayBuffer = new Uint8Array(forms[index].additionalData.data).buffer;
-
-            // Convert .docx to HTML
-            const result = await mammoth.convertToHtml({ arrayBuffer });
-
-            // Set the HTML content
-            console.log(result.value)
-            setHtmlContent(result.value);}
-            else{
-                setHtmlContent('Theres no form uploaded')
+            const index = forms.findIndex(form => form.name === formName);
+            console.log(forms[index].additionalData);
+            if (Object.keys(forms[index].additionalData).length !== 0) {
+                const arrayBuffer = new Uint8Array(forms[index].additionalData.data).buffer;
+                const result = await mammoth.convertToHtml({ arrayBuffer });
+                console.log(result.value);
+                setHtmlContent(result.value);
+            } else {
+                setHtmlContent('There is no form uploaded');
             }
         } catch (error) {
             console.error('Error converting .docx to HTML:', error);
         }
     };
 
-
     return (
-        <div className="App">
+        <div className="formApp_container">
             {forms.map((form, index) => (
-                <div key={index}>
-                    <label>{form.name}</label>
+                <div key={index} className="formApp_formGroup">
+                    <label className="formApp_label">{form.name}</label>
                     <input
                         type="file"
+                        className="formApp_input"
                         onChange={(e) => handleFileChange(e, form.name)}
                     />
-                    <button onClick={() => handleUpload(form.name)}>Upload {form.name}</button>
-                    <button onClick={() => convertDocxToHtml(form.name)}>View {form.name}</button>
-                
+                    <button className="formApp_uploadButton" onClick={() => handleUpload(form.name)}>Upload {form.name}</button>
+                    <button className="formApp_viewButton" onClick={() => convertDocxToHtml(form.name)}>View {form.name}</button>
                 </div>
             ))}
-            {htmlContent && <div dangerouslySetInnerHTML={{ __html: htmlContent }} />}
+            {htmlContent && <div className="formApp_htmlContent" dangerouslySetInnerHTML={{ __html: htmlContent }} />}
         </div>
     );
 }
 
 export default App;
+
+
+
+
+
+

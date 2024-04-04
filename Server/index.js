@@ -16,6 +16,8 @@ const fs = require("fs")
 
 const upload = multer({ storage: multer.memoryStorage() });
 
+loggedinuser={}
+
 
 const port = process.env.PORT || 3000; // Fallback to 8080 if PORT isn't set
 const router = express.Router();
@@ -53,6 +55,11 @@ const transporter = nodemailer.createTransport({
 
 db = connectDB()
 
+
+router.get("/usercheck",(req,res)=>{
+    res.send(loggedinuser)
+})
+
 router.post('/register', async (req, res) => {
     const db = getDb();
     const usersCollection = db.collection('users');
@@ -78,6 +85,7 @@ router.post('/register', async (req, res) => {
             isdeactivated: true,
             isemployee: false,
             isclient: false,
+            clients:[]
         };
 
         await usersCollection.insertOne(newUser);
@@ -111,7 +119,7 @@ router.post('/login', async (req, res) => {
         // Determine the user's role and corresponding redirect path
         let redirectPath = '/ParentPage'; // Default path for 'parent'
         if (user.isAdmin) {
-            redirectPath = '/AdminPage';
+            redirectPath = '/admin';
         } else if (user.isemployee) { // Placeholder check for 'isEmployee' logic
             redirectPath = '/EmployeePage'; // You will need to implement this page
         } // Add more else if conditions as needed for other roles
@@ -125,7 +133,7 @@ router.post('/login', async (req, res) => {
           },
           redirectPath // Include the redirect path in the response
         });
-  
+        loggedinuser=user
     } catch (err) {
         console.error(err.message);
         res.status(500).json({ error: 'Server error' }); 

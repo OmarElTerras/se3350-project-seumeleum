@@ -1,13 +1,36 @@
-import React from 'react';
-import './ParentPage.css'; // Make sure this CSS file is in the same directory
+import React, { useState } from 'react';
+import FormsManager from './parentforn'; // Import the FormsManager component
 
-const ParentPage = () => {
+
+function ParentPage() {
+  const [activePage, setActivePage] = useState('calendar');
+
+  // Function to render the current active page content
+  const renderActivePage = () => {
+    switch (activePage) {
+      case 'forms':
+        return <FormsManager />;
+    }
+  };
+
   return (
-    <div className="parent-page-container">
-      <h1>Under Maintenance</h1>
-      <p>We apologize for the inconvenience, but this page is currently undergoing maintenance. Please check back later. Thank you for your understanding.</p>
+    <div className="admin-dashboard">
+      <nav className="admin-navbar">
+        <button // New button for forms manager
+          className={activePage === 'forms' ? 'active' : ''} 
+          onClick={() => setActivePage('forms')}
+        >
+          Forms Manager
+        </button>
+      </nav>
+      {renderActivePage()}
     </div>
   );
-};
+}
 
 export default ParentPage;
+
+
+
+
+

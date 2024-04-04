@@ -25,7 +25,7 @@ function LoginPage() {
       if (response.ok) {
         const data = await response.json();
         console.log('Login successful:', data);
-        // Use the navigate function here with the redirectPath from response
+        localStorage.setItem('user', JSON.stringify(data.user));
         navigate(data.redirectPath); // Redirect user based on the server response
       } else {
         try {

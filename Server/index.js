@@ -117,13 +117,14 @@ router.post('/login', async (req, res) => {
         } // Add more else if conditions as needed for other roles
   
         res.status(200).json({ 
-          msg: 'Login successful', 
-          user: { 
-            id: user._id, 
-            email: user.email, 
-            username: user.username 
-          },
-          redirectPath // Include the redirect path in the response
+            msg: 'Login successful', 
+            user: { 
+                id: user._id, 
+                email: user.email, 
+                username: user.username,
+                isEmployee: user.isemployee  
+            },
+            redirectPath
         });
   
     } catch (err) {
@@ -189,35 +190,42 @@ router.post('/newsletter', async (req, res) => {
 
  router.post('/hours', async (req, res) => {
     const db = getDb();
-    const hoursCollection = db.collection('hours');
+    const { username, clockIn, clockOut } = req.body;
 
-    try {
-        const { employeeId, clockIn, clockOut } = req.body;
+    // First, verify that the user is an employee. This assumes you've already done this check during login and set appropriate flags/roles in your session or JWT.
+    const user = await db.collection('users').findOne({ username });
+    console.log("Found user:", user);
+    if (!user || !user.isemployee) {
+        return res.status(403).json({ error: 'Access denied' });
+    }
+    console.log("Found user:", user);
+    const hoursWorked = (new Date(clockOut) - new Date(clockIn)) / 3600000;
+    const hourRecord = {
+        clockIn: new Date(clockIn),
+        clockOut: new Date(clockOut),
+        hoursWorked
+    };
 
-        const hoursWorked = (new Date(clockOut) - new Date(clockIn)) / 3600000;
+    const updateResult = await db.collection('hours').updateOne(
+        { username },
+        { $push: { hours: hourRecord } },
+        { upsert: true }
+    );
 
-        const record = {
-            employeeId,
-            clockIn: new Date(clockIn),
-            clockOut: new Date(clockOut),
-            hoursWorked
-        };
-
-        await hoursCollection.insertOne(record);
-        res.status(201).json({ message: 'Hours recorded successfully.', record });
-    } catch (err) {
-        console.error(err.message);
-        res.status(500).json({ error: 'Server error' });
+    if (updateResult.matchedCount === 0 && updateResult.upsertedCount === 0) {
+        res.status(500).json({ error: 'Failed to record hours' });
+    } else {
+        res.status(201).json({ message: 'Hours recorded successfully.' });
     }
 });
 
- router.get('/hours/:employeeId', async (req, res) => {
+router.get('/hours/:username', async (req, res) => {
     const db = getDb();
     const hoursCollection = db.collection('hours');
-    const { employeeId } = req.params;
+    const { username } = req.params;
 
     try {
-        const records = await hoursCollection.find({ employeeId }).toArray();
+        const records = await hoursCollection.find({ username }).toArray();
         res.status(200).json(records);
     } catch (err) {
         console.error(err.message);

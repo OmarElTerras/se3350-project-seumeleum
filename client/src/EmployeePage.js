@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import DemoApp from './CalenderEmp'
+import './EmployeePage.css'
 
 function EmployeePage() {
   const [currentPage, setCurrentPage] = useState('clockInClockOut');
@@ -7,11 +8,15 @@ function EmployeePage() {
   const [clockOutTime, setClockOutTime] = useState(null);
   const [elapsedTime, setElapsedTime] = useState('');
   const [hoursRecords, setHoursRecords] = useState([]);
+  const [username, setUsername] = useState('');
 
-  const employeeId = '12345'; // Ensure this matches the format expected by your backend.
 
   useEffect(() => {
-    fetchHours(employeeId);
+    const storedUser = JSON.parse(localStorage.getItem('user'));
+    if (storedUser && storedUser.isEmployee) {
+      setUsername(storedUser.username);
+      fetchHours(storedUser.username);
+    }
   }, []);
 
   const clockIn = () => {
@@ -19,43 +24,44 @@ function EmployeePage() {
     setClockInTime(currentTime);
     setClockOutTime(null);
     setElapsedTime('');
-  };
 
+  };
+  
   const clockOut = async () => {
     const currentTime = new Date();
-    setClockOutTime(currentTime);
     if (clockInTime) {
       const elapsed = (currentTime - clockInTime) / 1000 / 60 / 60;
-      setElapsedTime(elapsed.toFixed(2) + ' hours');
-      await recordHours(employeeId, clockInTime, currentTime);
-      fetchHours(employeeId);
+      setElapsedTime(`${elapsed.toFixed(2)} hours`);
+      await recordHours(username, clockInTime, currentTime);
+      fetchHours(username);
     }
+    setClockOutTime(currentTime);
   };
 
-  const recordHours = async (employeeId, clockInTime, clockOutTime) => {
+  const recordHours = async (username, clockInTime, clockOutTime) => {
     try {
       const response = await fetch('http://localhost:3000/api/hours', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          employeeId,
+          username,
           clockIn: clockInTime.toISOString(),
-          clockOut: clockOutTime.toISOString()
-        })
+          clockOut: clockOutTime.toISOString(),
+        }),
       });
       if (!response.ok) throw new Error('Failed to record hours');
-      await fetchHours(employeeId); // Refresh the records after a successful POST.
+      fetchHours(username);
     } catch (err) {
       console.error('Error recording hours:', err);
     }
   };
 
-  const fetchHours = async (employeeId) => {
+  const fetchHours = async (username) => {
     try {
-      const response = await fetch(`http://localhost:3000/api/hours/${employeeId}`);
+      const response = await fetch(`http://localhost:3000/api/hours/${username}`);
       if (!response.ok) throw new Error('Failed to fetch hours');
       const records = await response.json();
-      setHoursRecords(records);
+      setHoursRecords(records.hours || []); 
     } catch (err) {
       console.error('Error fetching hours:', err);
     }
@@ -69,31 +75,33 @@ function EmployeePage() {
   };
 
   return (
-    <div className='employee-page'>
+    <div className="employee-page-container">
       <div className="navigation-tabs">
         <button onClick={() => navigate('calendar')}>Calendar</button>
-        <button onClick={() => navigate('clockInClockOut')}>Clock In/Out</button>
+        <button onClick={() => navigate('clockInClockOut')} className={currentPage === 'clockInClockOut' ? 'active' : ''}>
+          Clock In/Out
+        </button>
       </div>
-      
-      {currentPage === 'calendar' && (
-        <DemoApp />
-      )}
+
+      {currentPage === 'calendar' && <DemoApp />}
 
       {currentPage === 'clockInClockOut' && (
-  <div>
-    <button onClick={clockIn}>Clock In</button>
-    <button onClick={clockOut} disabled={!clockInTime}>Clock Out</button>
-    {elapsedTime && <p>Shift Length: {elapsedTime}</p>}
-    <div>
-      <h3>Hours Records</h3>
-      {hoursRecords.map((record, index) => (
-        <div key={index}>
-        <p>Date: {new Date(record.clockIn).toLocaleDateString()}</p>
-        <p>Hours Worked: {record.hoursWorked.toFixed(2)}</p>
-      </div>
-      ))}
-    </div>
-  </div>
+        <div className="employee-content">
+          <button onClick={clockIn} className="clock-button">Clock In</button>
+          <button onClick={clockOut} disabled={!clockInTime} className="clock-button">
+            Clock Out
+          </button>
+          {elapsedTime && <p>Shift Length: {elapsedTime}</p>}
+          <div>
+            <h3>Hours Records</h3>
+            {hoursRecords.map((record, index) => (
+              <div key={index}>
+                <p>Date: {new Date(record.clockIn).toLocaleDateString()}</p>
+                <p>Hours Worked: {record.hoursWorked.toFixed(2)}</p>
+              </div>
+            ))}
+          </div>
+        </div>
       )}
     </div>
   );

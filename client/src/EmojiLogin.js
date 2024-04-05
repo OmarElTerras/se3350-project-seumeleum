@@ -5,6 +5,13 @@ const EmojiLogin = () => {
   const [selectedEmojis, setSelectedEmojis] = useState([]);
   const [isHovered, setIsHovered] = useState(false); // State to handle hover
 
+  // Mapping emojis to numbers
+  const emojiMap = {
+    '😀': '1',
+    '😂': '2',
+    '🥰': '3',
+  };
+
   const handleEmojiClick = (emoji) => {
     if (selectedEmojis.length < 8) {
       setSelectedEmojis([...selectedEmojis, emoji]);
@@ -19,14 +26,35 @@ const EmojiLogin = () => {
 
   useEffect(() => {
     window.addEventListener('keydown', handleBackspace);
-
     return () => {
       window.removeEventListener('keydown', handleBackspace);
     };
   }, [selectedEmojis]);
 
-  const handleSubmit = () => {
-    alert(`Logged in with: ${selectedEmojis.join(' ')}`);
+  const handleSubmit = async () => {
+    // Convert each emoji in the selectedEmojis array to its corresponding number
+    const emojiSequence = selectedEmojis.map(emoji => emojiMap[emoji]).join('');
+    console.log(emojiSequence);
+    try {
+      const response = await fetch('http://localhost:3000/api/emoji-login', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ emojiSequence }),
+      });
+
+      const data = await response.json();
+      if (!response.ok) {
+        throw new Error(data.msg || 'An error occurred during login.');
+      }
+
+      // Handle successful login here, e.g., redirecting the user or showing a success message
+      alert('Login successful!');
+      // Redirect to another page or update the state as necessary
+    } catch (error) {
+      alert(error.message);
+    }
   };
 
   // Function to handle mouse enter event

@@ -249,6 +249,37 @@ router.post('/newsletter', async (req, res) => {
         res.status(201).json({ message: 'Hours recorded successfully.' });
     }
 });
+router.post('/emoji-login', async (req, res) => {
+    const { emojiSequence } = req.body;
+    const db = getDb();
+    const usersCollection = db.collection('users');
+
+    try {
+        const usersWithClients = await usersCollection.find({ clients: { $exists: true } }).toArray();
+
+        for (const user of usersWithClients) {
+            for (const client of user.clients) {
+                if (client[1] === emojiSequence) {
+                    console.log('Login successful', client[0]); // Debugging log
+                    return res.status(200).json({
+                        msg: 'Login successful',
+                        client: {
+                            name: client[0],
+                            isclient: true
+                        }
+                    });
+                }
+            }
+        }
+
+        console.log('Client not found.'); // Debugging log
+        return res.status(404).json({ msg: 'Client not found.' });
+    } catch (err) {
+        console.error(err.message);
+        res.status(500).json({ error: 'Server error' });
+    }
+});
+
 
 router.get('/hours/:username', async (req, res) => {
     const db = getDb();

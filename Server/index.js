@@ -253,20 +253,24 @@ router.post('/emoji-login', async (req, res) => {
     const { emojiSequence } = req.body;
     const db = getDb();
     const usersCollection = db.collection('users');
-
+    let redirectPath = '/ClientPage'; // Default path for 'client'
     try {
         const usersWithClients = await usersCollection.find({ clients: { $exists: true } }).toArray();
 
         for (const user of usersWithClients) {
             for (const client of user.clients) {
                 if (client[1] === emojiSequence) {
-                    console.log('Login successful', client[0]); // Debugging log
+                    console.log('Login successful', client[0]);
+                    loggedinuser = client
+                    
+                    loggedinuser[loggedinuser.length] = true
                     return res.status(200).json({
                         msg: 'Login successful',
                         client: {
                             name: client[0],
                             isclient: true
-                        }
+                        },
+                        redirectPath
                     });
                 }
             }
@@ -503,6 +507,7 @@ router.get('/getClients/:username', async (req, res) => {
 
 
 router.get('/usercheck',(req,res)=>{
+    console.log(loggedinuser);
     res.json(loggedinuser)
 })
 

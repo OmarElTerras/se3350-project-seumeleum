@@ -1,11 +1,12 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react'; // Corrected import
+import { useNavigate } from 'react-router-dom';
 
 const EmojiLogin = () => {
   const emojiOptions = ['😀', '😂', '🥰'];
   const [selectedEmojis, setSelectedEmojis] = useState([]);
-  const [isHovered, setIsHovered] = useState(false); // State to handle hover
+  const [isHovered, setIsHovered] = useState(false); // Corrected state declaration
+  const navigate = useNavigate();
 
-  // Mapping emojis to numbers
   const emojiMap = {
     '😀': '1',
     '😂': '2',
@@ -32,15 +33,11 @@ const EmojiLogin = () => {
   }, [selectedEmojis]);
 
   const handleSubmit = async () => {
-    // Convert each emoji in the selectedEmojis array to its corresponding number
     const emojiSequence = selectedEmojis.map(emoji => emojiMap[emoji]).join('');
-    console.log(emojiSequence);
     try {
       const response = await fetch('http://localhost:3000/api/emoji-login', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ emojiSequence }),
       });
 
@@ -48,35 +45,24 @@ const EmojiLogin = () => {
       if (!response.ok) {
         throw new Error(data.msg || 'An error occurred during login.');
       }
-
-      // Handle successful login here, e.g., redirecting the user or showing a success message
-      alert('Login successful!');
-      // Redirect to another page or update the state as necessary
+      else{navigate('/ClientPage');}
     } catch (error) {
       alert(error.message);
     }
   };
 
-  // Function to handle mouse enter event
-  const handleMouseEnter = () => {
-    setIsHovered(true);
-  };
+  const handleMouseEnter = () => setIsHovered(true);
+  const handleMouseLeave = () => setIsHovered(false);
 
-  // Function to handle mouse leave event
-  const handleMouseLeave = () => {
-    setIsHovered(false);
-  };
-
-  return (
-    <div style={{
-      display: 'flex',
-      flexDirection: 'column',
-      alignItems: 'center',
-      paddingTop: '20px',
-      paddingBottom: '20px',
-      gap: '20px',
-      minHeight: 'calc(100vh - var(--header-footer-height))'
-    }}>
+  return (<div style={{
+    display: 'flex',
+    flexDirection: 'column',
+    alignItems: 'center',
+    paddingTop: '20px',
+    paddingBottom: '20px',
+    gap: '20px',
+    minHeight: 'calc(100vh - var(--header-footer-height))'
+  }}>
          <br></br>
          <br></br>
 

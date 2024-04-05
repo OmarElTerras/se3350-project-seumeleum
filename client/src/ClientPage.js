@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import './ClientPage.css'; // Importing the CSS file for styling
-import GamesImage from './Games.jpg'; // Importing the Games image
-import ChatImage from './Chat.jpg'; // Importing the Chat image
+import GamesImage from './game.png'; // Importing the Games image
+import ChatImage from './chat.png'; // Importing the Chat image
 
 function ClientPage() {
   const [user, setUser] = useState(null);

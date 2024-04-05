@@ -23,8 +23,18 @@ function Reviews() {
 
   const handleDelete = async (id) => {
     try {
-      await fetch(`http://localhost:3000/api/reviews/${id}`, { method: 'DELETE' });
-      setReviews(reviews.filter(review => review.id !== id));
+      const response = await fetch(`http://localhost:3000/api/reviews/${id}`, { 
+        method: 'DELETE',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+      });
+      if (response.ok) {
+        // Filter out the review that was deleted
+        setReviews(prevReviews => prevReviews.filter(review => review._id !== id));
+      } else {
+        throw new Error('Failed to delete the review.');
+      }
     } catch (error) {
       console.error("Error deleting review:", error);
     }
@@ -34,11 +44,11 @@ function Reviews() {
     <div className="reviews-container">
       <h1 className="reviews-title">Reviews</h1>
       {reviews.length > 0 ? (
-        reviews.map((review, index) => (
-          <div key={index} className="review-card">
+        reviews.map((review) => (
+          <div key={review._id} className="review-card">
             <p className="review-content">{review.review}</p>
             <p className="review-author">- {review.name}</p>
-            <button className="delete-button" onClick={() => handleDelete(review.id)}>Remove Review</button>
+            <button className="delete-button" onClick={() => handleDelete(review._id)}>Remove Review</button>
           </div>
         ))
       ) : (

@@ -681,3 +681,20 @@ router.get('/reviews', async (req, res) => {
     }
   });
   
+// DELETE review by ID
+router.delete('/reviews/:id', async (req, res) => {
+    const db = getDb();
+    const { id } = req.params; // Get the ID from the request parameters
+
+    try {
+        const result = await db.collection('reviews').deleteOne({ _id: new ObjectId(id) });
+        if (result.deletedCount === 1) {
+            res.status(204).send(); // Successfully deleted one document
+        } else {
+            res.status(404).send({ message: "Review not found" }); // No document found with that ID
+        }
+    } catch (error) {
+        console.error("Error deleting review:", error);
+        res.status(500).send({ message: "Error deleting review" });
+    }
+});

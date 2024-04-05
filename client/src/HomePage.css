@@ -602,3 +602,105 @@ margin-bottom: 50px;
     background-color: #0056b3;
   }
   
+
+  /* Review Section Styles */
+
+  
+  .App h2 {
+    color: #59475f;
+    font-family: 'Montserrat', sans-serif;
+    margin-bottom: 2rem;
+    align-items: center;
+  }
+  
+ 
+  .r {
+    margin-top: 1000px; /* Removes default margin from h2 for accurate centering */
+    display: flex;
+    justify-content: center; /* Horizontally center */
+    align-items: center; /* Vertically center, if needed */
+    height: 100px; /* Adjust the height as needed */
+    width: 100%; /* Take full width of its container */
+  }
+  
+
+
+  .App form {
+    width: 100%;
+    padding: 2rem;
+    background-color: #d5cbb7;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    font-family: 'Roboto', sans-serif;
+
+  }
+  
+  
+
+  
+  .App form button[type="submit"] {
+    width: 100%;
+    padding: 1rem;
+    border: none;
+    border-radius: 4px;
+    background-color: #59475f;
+    color: white;
+    font-size: 1rem;
+    cursor: pointer;
+    font-family: 'Montserrat', sans-serif;
+    transition: background-color 0.3s ease;
+    align-items: center;
+    justify-content: center;
+
+  }
+  
+  .App form button[type="submit"]:hover {
+    background-color: #423048;
+    align-items: center;
+    justify-content: center;
+  }
+  
+
+  .App2  {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 150px;
+    padding: 2rem 1rem;
+    background-color: var(--champagne);
+  }
+
+  .App2 form textarea {
+    height: 150px; /* Adjust the height of the textarea */
+    resize: vertical; /* Allows the user to adjust the height of the textarea */
+  }
+
+  .App2 form textarea,
+.App2 form input[type="text"] {
+  width: 100%; /* This makes the input and textarea take up the full width of the form */
+  padding: 0.8rem;
+  margin-bottom: 1.2rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+
+.reviews-display {
+    display: flex;
+    justify-content: center;
+    gap: 20px; /* Adjust the space between each review card */
+    margin-bottom: 2rem; /* Space before the "Submit Your Review" section */
+    font-family: 'Montserrat', sans-serif;
+    font-style: italic;
+  }
+  
+  .review-card {
+    width: 30%; /* Adjust based on preference */
+    padding: 1rem;
+    background-color: #f0f0f0; /* Light grey background */
+    border-radius: 8px; /* Rounded corners */
+    box-shadow: 5px 5px 5px rgba(0, 0, 0, 0.1); /* Soft shadow */
+    font-family: 'Montserrat', sans-serif;
+        font-style: italic;
+  }

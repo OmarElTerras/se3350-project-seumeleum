@@ -489,3 +489,19 @@ router.post('/add-review', async (req, res) => {
       res.status(500).send({ message: "Failed to add review" });
     }
   });
+
+  
+
+// Assuming db.collection('reviews') correctly references your reviews collection
+router.get('/reviews', async (req, res) => {
+    const db = getDb(); // Ensure this correctly gets your DB instance
+    try {
+      const reviewsCollection = db.collection('reviews');
+      const reviews = await reviewsCollection.find().toArray(); // Convert to array if using MongoDB native driver
+      res.json(reviews);
+    } catch (error) {
+      console.error("Failed to fetch reviews", error);
+      res.status(500).send({ message: "Failed to fetch reviews" });
+    }
+  });
+  

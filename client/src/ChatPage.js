@@ -19,6 +19,29 @@ const ChatPage = () => {
     const toggleRecording = () => {
         isRecording ? stopRecording() : startRecording();
     };
+// Define fetchMessages outside so it can be reused
+const fetchMessages = async () => {
+    try {
+      const response = await fetch('http://localhost:3000/api/messages');
+      if (!response.ok) throw new Error('Failed to fetch messages');
+      const data = await response.json();
+  
+      if (!Array.isArray(data)) {
+        console.error("Expected an array but got:", data);
+        return; // Avoid setting the messages state with invalid data
+      }
+  
+      setMessages(data);
+    } catch (error) {
+      console.error(error);
+    }
+  };
+  
+  useEffect(() => {
+    fetchMessages();
+  }, []);
+  
+      
     useEffect(() => {
         const fetchUserStatus = async () => {
             try {
@@ -44,18 +67,38 @@ const ChatPage = () => {
         fetchUserStatus();
     }, [navigate]);
 
-    const sendMessage = () => {
-        // Prioritize sending voice memo if available
-        if (audioURL) {
-            setMessages([...messages, { type: 'audio', content: audioURL, sender: 'user' }]);
-            clearAudioURL(); // Clear the current audio URL after sending
-        } else if (message.trim()) {
-            // If there's text and no audioURL, send the text message
-            setMessages([...messages, { type: 'text', content: message, sender: 'user' }]);
-            setMessage('');
+    const sendMessage = async () => {
+        if (!(audioURL || message.trim())) return;
+    
+        const newMessage = {
+          sender: user.name, // Adjusted based on your user management logic
+          content: audioURL || message,
+          type: audioURL ? 'audio' : 'text',
+        };
+    
+        try {
+          const response = await fetch('http://localhost:3000/api/messages', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(newMessage),
+          });
+    
+          if (!response.ok) throw new Error('Failed to send message');
+    
+          // Clear the current audio URL and message input after sending
+          if (clearAudioURL) clearAudioURL();
+          setMessage('');
+    
+          // Fetch messages again to include the new message
+          await fetchMessages();
+        } catch (error) {
+          console.error('Failed to send message:', error);
         }
     };
-
+    
+      
     const scrollToBottom = () => {
         messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
     };
@@ -72,12 +115,13 @@ const ChatPage = () => {
         <div className="chat-container">
             <div className="messages-container">
                 {messages.map((msg, index) => (
-                    <div key={index} className={`message-container ${msg.sender === 'user' ? 'right' : ''}`}>
-                        <p className="sender-name">{msg.sender === 'user' ? user.name : 'Other'}</p>
+                    <div key={index} className={`message-container ${msg.sender === user.name ? 'right' : ''}`}>
+                        {/* Display sender's name */}
+                        <p className="sender-name">{msg.sender}</p>
                         {msg.type === 'text' ? (
                             <p className="message text-message">{msg.content}</p>
                         ) : (
-                            <audio controls src={msg.content} className="message audio-message" />
+                            <audio controls src={msg.content} className="message audio-message"></audio>
                         )}
                     </div>
                 ))}
@@ -96,7 +140,6 @@ const ChatPage = () => {
                 <button onClick={sendMessage} className="send-button">
                     Send
                 </button>
-                {/* Consider updating the UI to reflect recording state */}
                 {isRecording ? (
                     <button onClick={toggleRecording} className="record-button">Stop Recording</button>
                 ) : (
@@ -105,6 +148,5 @@ const ChatPage = () => {
             </div>
         </div>
     )
-};
-
+}    
 export default ChatPage;

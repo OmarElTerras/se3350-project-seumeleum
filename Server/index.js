@@ -19,6 +19,7 @@ const upload = multer({ storage: multer.memoryStorage() });
 loggedinuser={}
 
 
+
 const port = process.env.PORT || 3000; // Fallback to 8080 if PORT isn't set
 const router = express.Router();
 
@@ -134,6 +135,53 @@ router.post('/addClient', async (req, res) => {
         res.status(500).send({ message: 'Failed to add client' });
     }
 });
+
+  // Endpoint to post a new message
+  router.post('/messages', async (req, res) => {
+    const db = getDb(); // Ensure this function correctly retrieves your database instance
+    const messagesCollection = db.collection('messages'); // Access the messages collection
+
+    const { sender, content, type } = req.body;
+
+    try {
+        // Prepare the new message document
+        const newMessage = {
+            sender,
+            content,
+            type,
+            createdAt: new Date() // Adding a timestamp for when the message was created
+        };
+
+        // Insert the new message into the collection
+        await messagesCollection.insertOne(newMessage);
+
+        // Respond with the newly created message
+        // MongoDB's insertOne adds an _id property to newMessage, making it suitable for the response
+        res.status(201).json(newMessage);
+    } catch (error) {
+        console.error('Failed to send message:', error);
+        res.status(500).json({ error: 'Server error' });
+    }
+});
+
+  // Endpoint to get all messages
+  router.get('/messages', async (req, res) => {
+    const db = getDb(); // Ensure this gets the DB instance correctly
+    const messagesCollection = db.collection('messages');
+
+    try {
+        // First, find the messages, then sort them by 'createdAt' in ascending order (1 for ascending, -1 for descending)
+        // .toArray() is then used to convert the cursor into an array
+        const messages = await messagesCollection.find({}).sort({ createdAt: 1 }).toArray();
+        
+        res.json(messages); // Send the array of messages as a response
+    } catch (error) {
+        console.error('Failed to get messages:', error);
+        res.status(500).json({ message: 'Server error', error: error.message }); // Return an error message on failure
+    }
+});
+
+
 
 
 

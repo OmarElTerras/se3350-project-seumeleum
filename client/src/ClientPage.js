@@ -4,6 +4,7 @@ import GamesImage from './Games.jpg'; // Importing the Games image
 import ChatImage from './Chat.jpg'; // Importing the Chat image
 
 function ClientPage() {
+  
   return (
     <div className="container">
        

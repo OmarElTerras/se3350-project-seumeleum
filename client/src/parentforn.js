@@ -55,6 +55,7 @@ function App() {
             if (form && Object.keys(form.additionalData).length !== 0) {
                 const arrayBuffer = new Uint8Array(form.additionalData.data).buffer;
                 const result = await mammoth.convertToHtml({ arrayBuffer });
+                console.log(result)
                 setHtmlContent(result.value);
             } else {
                 setHtmlContent('There is no form uploaded');

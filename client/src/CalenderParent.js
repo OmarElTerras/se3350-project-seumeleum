@@ -36,12 +36,11 @@ function DemoApp() {
 
   // Function to handle the event sign up
   const handleEventSignup = async (eventTitle, client) => {
-   
     const newClientUsernames = user.clients.map(client => client[0]); // Adjust index if necessary
-    const clientsToAdd = events[events.findIndex(event => event.title === eventTitle)].attendees.filter(username => !events[events.findIndex(event => event.title === eventTitle)].attendees.includes(username));
+    const clientsToAdd = (events[events.findIndex(event => event.title === eventTitle)].attendees.includes(newClientUsernames[0]))
 
     // Check if there are new clients to add
-    if (clientsToAdd.length === 0) {
+    if (clientsToAdd==true) {
       setMessage("All selected clients are already added to the event");
       return;
     }

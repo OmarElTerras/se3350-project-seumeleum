@@ -33,7 +33,8 @@ function ParentPage() {
   // Function to render the current active page content
   const renderActivePage = () => {
     // Check if the user data is loaded and user is activated
-    if (!isLoading && user && user.isdeactivated==false) {
+    if (!isLoading && user) {
+      if( user.isdeactivated==false){
       switch (activePage) {
         case 'forms':
           return <FormsManager />;
@@ -45,13 +46,18 @@ function ParentPage() {
         default:
           return <Cal/>; // Default case
       }
-    } else if (!isLoading && !user.isdeactivated==true) {
+    }  else if (!isLoading && user) {
+      if(user.isdeactivated==true)
       // User data not available or deactivated
-      return <p>User data not available or account is deactivated.</p>;
+      return <p>You dont have access</p>;
     }
     // Loading state
     return <p>Loading...</p>;
   };
+  if (!isLoading && !user) {
+    // User data not available or deactivated
+    return <p>You dont have access</p>;
+  }}
 
   return (
     <div className="admin-dashboard">

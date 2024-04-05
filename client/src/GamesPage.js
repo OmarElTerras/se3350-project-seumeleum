@@ -8,16 +8,16 @@ const GamesPage = ({isTextToSpeechEnabled}) => {
 
     const handleGameSelection = (game) => {
         switch (game) {
-            case 'uno':
+            case 'Uno':
                 window.open('https://play.famobi.com/duo-cards', '_blank');
                 break;
-            case 'coloring':
+            case 'Coloring':
                 window.open('https://play.famobi.com/kids-color-book', '_blank');
                 break;
-            case 'matching':
+            case 'Matching':
                 window.open('https://play.famobi.com/kitten-match', '_blank');
                 break;
-            case 'connect4':
+            case 'Connect 4':
                 navigate('/connect4');
                 break;
             default:

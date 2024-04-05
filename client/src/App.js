@@ -74,7 +74,7 @@ function App() {
             <Route path="/ClientPage" element={<ClientPage  isTextToSpeechEnabled={isTextToSpeechEnabled}  />}/>  
             <Route path="/ParentPage" element={<ParentPage />} /> 
             <Route path="/EmployeePage" element={<EmployeePage />}/>
-            <Route path="/games" element={<GamesPage />}/>
+            <Route path="/games" element={<GamesPage isTextToSpeechEnabled={isTextToSpeechEnabled}  />}/>
             <Route path="/chat" element={<ChatPage />}/>
             <Route path="/connect4" element={<Connect4 />}/>
             <Route path="/" element={<HomePage    isTextToSpeechEnabled={isTextToSpeechEnabled}  />} />

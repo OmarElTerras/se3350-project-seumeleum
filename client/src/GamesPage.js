@@ -3,7 +3,7 @@ import React from 'react';
 import './GamesPage.css';
 import { useNavigate } from 'react-router-dom';
 
-const GamesPage = () => {
+const GamesPage = ({isTextToSpeechEnabled}) => {
     const navigate = useNavigate();
 
     const handleGameSelection = (game) => {
@@ -24,7 +24,12 @@ const GamesPage = () => {
                 console.log("Game not found");
         }
     };
-
+    const speakText = (text) => {
+        if (isTextToSpeechEnabled) {
+          const utterance = new SpeechSynthesisUtterance(text);
+          speechSynthesis.speak(utterance);
+        }
+      };
     const gameImages = [
         { game: 'uno', image: require('./uno.png') },
         { game: 'connect4', image: require('./connect4.png') },
@@ -44,6 +49,7 @@ const GamesPage = () => {
                             className="game-image"
                             src={gameImage.image}
                             alt={gameImage.game}
+                            onMouseEnter={() => speakText(gameImage.game)}
                         />
                         <p>Play {gameImage.game}</p>
                     </div>

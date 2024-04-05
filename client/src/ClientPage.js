@@ -58,9 +58,9 @@ function ClientPage({ isTextToSpeechEnabled }) {
         </div>
       </a>
       <a href="/chat">
-        <div className="square" id="chat"  onMouseEnter={() => speakText("Chat Room")}>
-          <h1>Chat</h1>
-          <img src={ChatImage} alt="Chat" />
+        <div className="square" id='chat'  onMouseEnter={() => speakText("Discussion Room")}>
+          <h1>Discussion</h1>
+          <img src={ChatImage} alt="Discussion Form" />
         </div>
       </a>
     </div>

@@ -33,7 +33,7 @@ function ParentPage() {
   // Function to render the current active page content
   const renderActivePage = () => {
     // Check if the user data is loaded and user is activated
-    if (!isLoading && user) {
+    if (!isLoading && user && user.isdeactivated==false) {
       switch (activePage) {
         case 'forms':
           return <FormsManager />;
@@ -43,9 +43,9 @@ function ParentPage() {
             return <Cal/>
         // Include other cases as needed
         default:
-          return <FormsManager />; // Default case
+          return <Cal/>; // Default case
       }
-    } else if (!isLoading && !user) {
+    } else if (!isLoading && !user.isdeactivated==true) {
       // User data not available or deactivated
       return <p>User data not available or account is deactivated.</p>;
     }
@@ -56,6 +56,12 @@ function ParentPage() {
   return (
     <div className="admin-dashboard">
       <nav className="admin-navbar">
+      <button
+          className={activePage === 'calendar' ? 'active' : ''}
+          onClick={() => setActivePage('calendar')}
+        >
+          Events List
+        </button>
         <button
           className={activePage === 'forms' ? 'active' : ''}
           onClick={() => setActivePage('forms')}
@@ -67,12 +73,6 @@ function ParentPage() {
           onClick={() => setActivePage('client')}
         >
           Add Loved One
-        </button>
-        <button
-          className={activePage === 'calendar' ? 'active' : ''}
-          onClick={() => setActivePage('calendar')}
-        >
-          Events List
         </button>
       </nav>
       {renderActivePage()}

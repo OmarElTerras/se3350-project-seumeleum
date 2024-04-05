@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState,useEffect } from 'react';
 import Newsletter from './NewsletterSignup'; // Assuming this is the upload component
 import Calendar from './Calendar'; // Assuming this is the calendar management component
 import UsersList from './UserActivation'; // Import the UsersList component
@@ -10,9 +10,21 @@ import './AdminPage.css'; // Import your CSS file
 
 function AdminDashboard() {
   const [activePage, setActivePage] = useState('calendar');
+  const [user, setUser] = useState(null); // Holds the user data
+
+
+
+  function userc(){
+    fetch('http://localhost:3000/api/usercheck')
+      .then(response => response.json())
+      .then(data => setUser(data))
+      .catch(error => console.error('Error fetching user data:', error));}
+      useEffect(() => {userc()})
 
   // Function to render the current active page content
   const renderActivePage = () => {
+    if(user!=null){
+      if(user.isAdmin==true){
     switch (activePage) {
       case 'calendar':
         return <Calendar />;
@@ -28,8 +40,13 @@ function AdminDashboard() {
           return <Reviews />;
       default:
         return <Calendar />; // Default to Calendar if somehow an unknown state is set
-    }
+    }}else if (user.isAdmin==false) {
+      // User data not available or deactivated
+      return <p>Please refer to a different page.</p>;
+    }}
   };
+
+
 
   return (
     <div className="admin-dashboard">

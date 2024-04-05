@@ -71,7 +71,7 @@ function App() {
             <Route path="/register" element={<Register/>}/> 
             <Route path="/Calendar" element={<Calendar/>}/> 
             <Route path="/Admin" element={<AdminP/>}/>
-            <Route path="/ClientPage" element={<ClientPage/>}/>  
+            <Route path="/ClientPage" element={<ClientPage  isTextToSpeechEnabled={isTextToSpeechEnabled}  />}/>  
             <Route path="/ParentPage" element={<ParentPage />} /> 
             <Route path="/EmployeePage" element={<EmployeePage />}/>
             <Route path="/games" element={<GamesPage />}/>

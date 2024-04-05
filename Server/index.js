@@ -278,6 +278,7 @@ router.get('/hours/:username', async (req, res) => {
             title,
             start,
             end,
+            attendees:[],
             createdAt: new Date(), // Optional: track when the event was created
         };
         await eventsCollection.insertOne(newEvent);
@@ -486,3 +487,129 @@ router.post('/add-review', async (req, res) => {
       res.status(500).send({ message: "Failed to add review" });
     }
   });
+
+
+  router.put('/updateEvent/:title', async (req, res) => {
+    const db = getDb();
+    const { title } = req.params;
+    const { attendees } = req.body;
+  
+    if (!db) {
+      return res.status(500).send('Database not initialized');
+    }
+  
+    try {
+      const eventsCollection = db.collection('events');
+      // Assuming title is unique for simplicity. In a real app, consider using an _id.
+      const updateResult = await eventsCollection.updateOne(
+        { title },
+        { $addToSet: { attendees: { $each: attendees } } } // This adds new attendees without duplicating existing ones
+      );
+  
+      if (updateResult.matchedCount === 0) {
+        return res.status(404).send('Event not found');
+      }
+  
+      res.status(200).send('Event updated successfully');
+    } catch (error) {
+      console.error('Failed to update event:', error);
+      res.status(500).send('Error updating event');
+    }
+  });
+  
+
+
+  router.post('/schedulehours', async (req, res) => {
+    const db = getDb();
+    const eventsCollection = db.collection('schedulehours');
+
+    try {
+        const { title, userID,start, end } = req.body;
+
+        // Optional: Check if the event or a similar event already exists to avoid duplicates
+        // This step depends on your application's requirements
+
+        const newEvent = {
+            title,
+            start,
+            end,
+            userID,
+            createdAt: new Date(), // Optional: track when the event was created
+        };
+        await eventsCollection.insertOne(newEvent);
+
+        res.status(201).json({ message: 'Event added successfully.', event: newEvent });
+    } catch (err) {
+        console.error(err.message);
+        res.status(500).json({ error: 'Server error' });
+    }
+});
+
+
+
+router.put('/schedulehours/:id', async (req, res) => {
+    const db = getDb();
+    const eventsCollection = db.collection('schedulehours');
+    const { id } = req.params;
+    const { title, start, end } = req.body;
+
+    try {
+        // Convert id to ObjectId since MongoDB uses ObjectId for _id by default
+        const objectId = new ObjectId(id);
+
+        // Update the event
+        const result = await eventsCollection.updateOne(
+            { _id: objectId },
+            { $set: { title, start, end } }
+        );
+
+        if (result.matchedCount === 0) {
+            // No document matched the query
+            res.status(404).send('Event not found');
+        } else {
+            // Document was updated
+            res.send('Event updated');
+        }
+    } catch (error) {
+        res.status(500).send('Error updating event');
+    }
+});
+
+
+  router.delete('/schedulehours', async (req, res) => {
+    const db = getDb();
+    const eventsCollection = db.collection('schedulehours');
+    
+    // Extract title, start, and end from query parameters
+    const { title, start, end } = req.body;
+
+    try {
+        // Query to match event by title, start, and end
+        const deleteResult = await eventsCollection.deleteOne({title: title, start: start.substring(0, 16), end: end.substring(0, 16)});
+
+        if (deleteResult.deletedCount === 0) {
+            // No document found matching the criteria
+            res.status(404).send('Event not found');
+        } else {
+            // Document successfully deleted
+            console.log("Event deleted");
+            res.send('Event deleted');
+        }
+    } catch (error) {
+        console.error(error);
+        res.status(500).send('Error deleting event');
+    }
+});
+
+router.get('/schedulehours', async (req, res) => {
+    const db = getDb();
+    const eventsCollection = db.collection('schedulehours');
+
+    try {
+        const events = await eventsCollection.find({}).toArray(); // Fetch all events, adjust query as needed
+        res.status(200).json(events);
+    } catch (err) {
+        console.error(err.message);
+        res.status(500).json({ error: 'Server error while fetching events' });
+    }
+});

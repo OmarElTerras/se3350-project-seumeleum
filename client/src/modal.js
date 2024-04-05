@@ -8,6 +8,7 @@ function Modal({ isOpen, onClose, onSave, date }) {
   const [title, setTitle] = useState('');
   const [startTime, setStartTime] = useState(() => appendTimeIfNeeded(date, '00:00'));
   const [endTime, setEndTime] = useState(() => appendTimeIfNeeded(date, '01:00'));
+  const [userID, setUserID]=useState('')
   const [errorMessage, setErrorMessage] = useState(''); // State to hold the error message
 
   // Ensure that startTime and endTime are updated if the date prop changes
@@ -56,6 +57,7 @@ function Modal({ isOpen, onClose, onSave, date }) {
           }}
           style={styles.input}
         />
+
         {errorMessage && <p style={{color: 'red', textAlign: 'center', fontSize:"13px" }}>{errorMessage}</p>}
         <button onClick={handleSaveClick} style={styles.button}>Save</button>
         <button onClick={onClose} style={styles.button}>Cancel</button>

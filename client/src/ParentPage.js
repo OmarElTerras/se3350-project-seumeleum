@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import FormsManager from './parentforn'; // Ensure correct file name
 import ClientAdd from './clientadd'
+import Cal from './CalenderParent'
 
 function ParentPage() {
   const [activePage, setActivePage] = useState('calendar');
@@ -38,6 +39,8 @@ function ParentPage() {
           return <FormsManager />;
         case 'client':
             return <ClientAdd />;
+          case 'calendar':
+            return <Cal/>
         // Include other cases as needed
         default:
           return <FormsManager />; // Default case
@@ -65,7 +68,12 @@ function ParentPage() {
         >
           Add Loved One
         </button>
-
+        <button
+          className={activePage === 'calendar' ? 'active' : ''}
+          onClick={() => setActivePage('calendar')}
+        >
+          Events List
+        </button>
       </nav>
       {renderActivePage()}
     </div>

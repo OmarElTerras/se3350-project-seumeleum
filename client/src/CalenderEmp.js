@@ -34,64 +34,6 @@ function DemoApp() {
     setEditModalOpen(false);
     setSelectedEvent(null);
   };
- /*
-  const saveEvent = async (title, start, end) => {
-    const newEvent = { title, start, end };
-    await addEventToDatabase(newEvent);
-    setEvents(currentEvents => [...currentEvents, newEvent]);
-    closeModal();
-  };
-/*
-  /*const addEventToDatabase = async (event) => {
-    const response = await fetch('http://localhost:3000/api/events', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(event),
-    });
-    const data = await response.json();
-    return data; // Assuming the backend returns the newly added event with an ID
-  };
-  */
-
-  /*const handleEventClick = (clickInfo) => {
-    setSelectedEvent({
-      id: clickInfo.event._def.extendedProps._id,
-      title: clickInfo.event.title,
-      start: clickInfo.event.startStr,
-      end: clickInfo.event.endStr,
-    });
-    setEditModalOpen(true);
-  };
-
-  const updateEventInDatabase = async (id, updatedEvent) => {
-    const response = await fetch(`http://localhost:3000/api/events/${id}`, {
-      method: 'PUT',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(updatedEvent),
-    });
-  };
-
-  const updateEvent = async (id, title, start, end) => {
-    const updatedEvent = { title, start, end };
-    await updateEventInDatabase(id, updatedEvent);
-    fetchEvents()
-    closeModal();
-  };
-
-  const deleteEventInDatabase = async (event) => {
-    const { title, start, end } = event;
-    await fetch('http://localhost:3000/api/events', {
-        method: 'DELETE', // Using POST as a workaround
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ title, start, end }),
-    });
-};
-
-  const deleteEvent = async () => {
-    await deleteEventInDatabase(selectedEvent);
-    fetchEvents()
-    closeModal();
-  };*/
 
   return (
     <div className='my-calendar'>

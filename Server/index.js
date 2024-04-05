@@ -99,11 +99,26 @@ router.post('/addClient', async (req, res) => {
     const User = db.collection('users');
     const { username, clientUsername, clientPassword } = req.body;
 
+
+
+
     if (!username || !clientUsername || !clientPassword) {
         return res.status(400).send({ message: 'Missing required fields' });
     }
 
     try {
+        // Check if clientUsername is already in use by any user or client
+        const existingUser = await User.findOne({ 
+            $or: [
+                { username: clientUsername }, // Check against user usernames
+                { 'clients.0': clientUsername } // Check against first element of clients arrays
+            ]
+        });
+
+        if (existingUser) {
+            return res.status(409).send({ message: 'clientUsername is already being used' });
+        }
+
         const user = await User.findOne({ username: username });
 
         if (!user) {
@@ -119,6 +134,7 @@ router.post('/addClient', async (req, res) => {
         res.status(500).send({ message: 'Failed to add client' });
     }
 });
+
 
 
 router.post('/login', async (req, res) => {

@@ -93,6 +93,28 @@ router.post('/register', async (req, res) => {
     }
 });
 
+router.put('/user/:userId/toggleEmployee', async (req, res) => {
+    const { userId } = req.params;
+    const { isEmployee } = req.body; // Expected to be the new status
+    
+    try {
+        const db = getDb(); // Function to get your DB instance
+        const User = db.collection('users');
+        
+        // Update the user's isemployee status
+        await User.updateOne(
+            { _id: new ObjectId(userId) }, // Use ObjectId if your ID is in ObjectId format
+            { $set: { isemployee: isEmployee } }
+        );
+        
+        res.status(200).send({ message: 'User employee status updated successfully' });
+    } catch (error) {
+        console.error('Error toggling employee status:', error);
+        res.status(500).send({ message: 'Failed to toggle employee status' });
+    }
+});
+
+
 
 router.post('/addClient', async (req, res) => {
     const db = getDb();
@@ -523,7 +545,6 @@ router.get('/getClients/:username', async (req, res) => {
 
 
 router.get('/usercheck',(req,res)=>{
-    console.log(loggedinuser);
     res.json(loggedinuser)
 })
 

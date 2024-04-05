@@ -16,6 +16,8 @@ const fs = require("fs")
 
 const upload = multer({ storage: multer.memoryStorage() });
 
+loggedinuser={}
+
 
 const port = process.env.PORT || 3000; // Fallback to 8080 if PORT isn't set
 const router = express.Router();
@@ -53,6 +55,8 @@ const transporter = nodemailer.createTransport({
 
 db = connectDB()
 
+
+
 router.post('/register', async (req, res) => {
     const db = getDb();
     const usersCollection = db.collection('users');
@@ -78,6 +82,7 @@ router.post('/register', async (req, res) => {
             isdeactivated: true,
             isemployee: false,
             isclient: false,
+            clients:[]
         };
 
         await usersCollection.insertOne(newUser);
@@ -87,6 +92,34 @@ router.post('/register', async (req, res) => {
         res.status(500).json({ error: 'Server error' });
     }
 });
+
+
+router.post('/addClient', async (req, res) => {
+    const db = getDb();
+    const User = db.collection('users');
+    const { username, clientUsername, clientPassword } = req.body;
+
+    if (!username || !clientUsername || !clientPassword) {
+        return res.status(400).send({ message: 'Missing required fields' });
+    }
+
+    try {
+        const user = await User.findOne({ username: username });
+
+        if (!user) {
+            return res.status(404).send({ message: 'User not found' });
+        }
+
+        // Use the updateOne method to add the client
+        await User.updateOne({ username: username }, { $push: { clients: [clientUsername, clientPassword] } });
+
+        res.status(200).send({ message: 'Client added successfully' });
+    } catch (error) {
+        console.error('Error adding client:', error);
+        res.status(500).send({ message: 'Failed to add client' });
+    }
+});
+
 
 router.post('/login', async (req, res) => {
     const { email, password } = req.body;
@@ -111,11 +144,13 @@ router.post('/login', async (req, res) => {
         // Determine the user's role and corresponding redirect path
         let redirectPath = '/ParentPage'; // Default path for 'parent'
         if (user.isAdmin) {
-            redirectPath = '/AdminPage';
+            redirectPath = '/admin';
         } else if (user.isemployee) { // Placeholder check for 'isEmployee' logic
             redirectPath = '/EmployeePage'; // You will need to implement this page
         } // Add more else if conditions as needed for other roles
-  
+        loggedinuser=user
+        delete loggedinuser.password
+
         res.status(200).json({ 
             msg: 'Login successful', 
             user: { 
@@ -126,7 +161,6 @@ router.post('/login', async (req, res) => {
             },
             redirectPath
         });
-  
     } catch (err) {
         console.error(err.message);
         res.status(500).json({ error: 'Server error' }); 
@@ -413,3 +447,42 @@ router.get('/forms', async (req, res) => {
     }
 });
 
+
+// Assuming Express.js setup and MongoDB connection are already in place
+
+router.get('/getClients/:username', async (req, res) => {
+    const { username } = req.params;
+    const db = getDb(); // Get your db connection
+    const User = db.collection('users');
+
+    try {
+        const user = await User.findOne({ username: username });
+        if (!user) {
+            return res.status(404).send({ message: 'User not found' });
+        }
+
+        res.status(200).json({ clients: user.clients });
+    } catch (error) {
+        console.error('Error fetching clients:', error);
+        res.status(500).send({ message: 'Failed to fetch clients' });
+    }
+});
+
+
+
+router.get('/usercheck',(req,res)=>{
+    res.json(loggedinuser)
+})
+
+// POST endpoint to add a review
+router.post('/add-review', async (req, res) => {
+    try {
+      const reviewsCollection = (await db).collection('reviews');
+      const review = req.body; // Assuming review is sent in the body of the POST request
+      const result = await reviewsCollection.insertOne(review);
+      res.status(201).send(result);
+    } catch (error) {
+      console.error("Failed to add review", error);
+      res.status(500).send({ message: "Failed to add review" });
+    }
+  });

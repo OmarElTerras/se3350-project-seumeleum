@@ -399,16 +399,34 @@ h3 {
   }
   
   .ThreePillars .Pillar img {
-    max-width: 100%;
+    width: 330px;
+    max-height: 420px;
     height: auto;
-    border-radius: 8px; /* Optional: for rounded corners */
+    border-radius:15px; /* Optional: for rounded corners */
+
   }
   
-  .ThreePillars p {
-    text-align: left;
-    font-size: 0.9em;
-    color: #555;
+  .OurVision p{
+    font-size: .9rem;
+    color: rgb(124, 104, 132);
+    font-family: 'Montserrat', sans-serif;
+    font-style: italic;
+  }
+
+  .ThreePillars p, .AboutUsIntroduction p{
+    text-align: center;
+    font-size: 1rem;
+    color: rgb(104, 86, 112);
     margin-top: 10px;
+    font-family: 'Montserrat', sans-serif;
+
+  }
+  .Tagline {
+    text-align: center;
+    font-size: 2.4rem;
+    color: rgb(66, 56, 72);
+    margin-top: 10px;
+    font-family: 'Montserrat', sans-serif;
   }
   
   .OperatingHours {
@@ -448,8 +466,11 @@ h3 {
   }
   
   .Sponsors h3 {
-    font-size: 1.3em;
+    font-size: 2rem;
     margin-bottom: 20px;
+    color: rgb(76, 65, 82);
+    margin-top: 100px;
+    font-family: 'Montserrat', sans-serif;
   }
   
   .SponsorLogos {
@@ -466,5 +487,118 @@ h3 {
   
   .SponsorLogos img:hover {
     opacity: 1;
+  }
+
+  .SponsorLogos {
+    margin-left: 70 px;
+    display: flex;
+    justify-content: left; /* Center logos horizontally */
+    flex-wrap: wrap; /* Allow logos to wrap onto the next line on small screens */
+    gap: 10px; /* Space between logos */
+    margin-top: 20px; /* Space above the logos */
+  }
+  
+  .SponsorLogos img {
+    max-width: 100%; /* Ensure images are responsive */
+    height: 120px; /* Maintain aspect ratio */
+  }
+  
+  
+  .contact-details h3{
+    text-align: center;
+    font-size: 1.4rem;
+    color: rgb(74, 62, 79);
+    margin-top: 30px;
+    font-family: 'Montserrat', sans-serif;
+  }
+
+  .contact-details p{
+    text-align: center;
+    font-size: 1.1rem;
+    color: rgb(104, 86, 112);
+    margin-top: 10px;
+    font-family: 'Montserrat', sans-serif;
+  }
+
+  .hours-section h3 {
+    display: block;
+    text-align: center;
+    margin-bottom: 30px; /* Adjust as needed */
+    font-family: 'Montserrat', sans-serif;
+    color: rgb(54, 48, 57);
+    font-size: 2rem;
+
+
+  }
+  
+  .hours-columns {
+    display: flex;
+    justify-content: space-around;
+    text-align: left;
+    font-family: 'Montserrat', sans-serif;
+    color: rgb(74, 62, 79);
+margin-bottom: 50px;
+  }
+  
+  
+  .column {
+    flex: 1;
+    margin: 0 10px; /* Adjust spacing between columns as needed */
+    font-family: 'Montserrat', sans-serif;
+
+  }
+  
+  .column h4 {
+    margin-bottom: 0.5em;
+    margin-left: 5rem;
+
+    font-family: 'Montserrat', sans-serif;
+
+  }
+  
+  .column p {
+    margin: 0.25em 0;
+    font-family: 'Montserrat', sans-serif;
+
+  }
+  
+
+
+  .company-reviews {
+    text-align: center;
+    margin: 20px;
+  }
+  
+  .reviews-list .review {
+    background-color: #f0f0f0;
+    margin-bottom: 15px;
+    padding: 10px;
+  }
+  
+  .review-text {
+    font-style: italic;
+  }
+  
+  .review-author {
+    text-align: right;
+    font-weight: bold;
+  }
+  
+  .review-form textarea, .review-form input {
+    display: block;
+    margin: 10px auto;
+    width: 80%;
+  }
+  
+  .review-form button {
+    background-color: #007bff;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    cursor: pointer;
+  }
+  
+  .review-form button:hover {
+    background-color: #0056b3;
   }
   

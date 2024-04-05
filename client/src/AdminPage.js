@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import Newsletter from './NewsletterSignup'; // Assuming this is the upload component
 import Calendar from './Calendar'; // Assuming this is the calendar management component
 import UsersList from './UserActivation'; // Import the UsersList component
+import FormsManager from './formbuilder'; // Import the FormsManager component
 import './AdminPage.css'; // Import your CSS file
 
 function AdminDashboard() {
@@ -16,6 +17,8 @@ function AdminDashboard() {
         return <Newsletter />;
       case 'users':
         return <UsersList />;
+      case 'forms':
+        return <FormsManager />;
       default:
         return <Calendar />; // Default to Calendar if somehow an unknown state is set
     }
@@ -41,6 +44,12 @@ function AdminDashboard() {
           onClick={() => setActivePage('users')}
         >
           User List
+        </button>
+        <button // New button for forms manager
+          className={activePage === 'forms' ? 'active' : ''} 
+          onClick={() => setActivePage('forms')}
+        >
+          Forms Manager
         </button>
       </nav>
       {renderActivePage()}

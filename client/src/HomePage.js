@@ -2,17 +2,41 @@ import React from 'react';
 import Slider from 'react-slick'; // Import the Slider component
 import './HomePage.css'; // Ensure this file is in your src directory
 import { useNavigate } from 'react-router-dom'; // Import useNavigate from 'react-router-dom'
+import { useState } from 'react';
 import 'slick-carousel/slick/slick.css'; 
 import 'slick-carousel/slick/slick-theme.css';
 
 function HomePage() {
-    const navigate = useNavigate();
+  const navigate = useNavigate();
+  const [review, setReview] = useState('');
+  const [name, setName] = useState('');
 
-    // Handler for navigating to the App component
-    const navigateToApp = () => {
-      navigate('/'); // Assuming your App component is at the root route
-    };
-  
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+
+    try {
+      const response = await fetch('http://localhost:3000/api/add-review', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ review, name }),
+      });
+      const data = await response.json();
+      console.log('Success:', data);
+      setReview('');
+      setName('');
+      alert('Review submitted successfully!');
+    } catch (error) {
+      console.error('Error:', error);
+      alert('Failed to submit review.');
+    }
+  };
+
+  // Handler for navigating to the App component
+  const navigateToApp = () => {
+    navigate('/'); // Assuming your App component is at the root route
+  };
 
   const sliderSettings = {
     dots: true,
@@ -21,9 +45,8 @@ function HomePage() {
     slidesToShow: 1,
     slidesToScroll: 1,
     autoplay: true,
-    autoplaySpeed: 3000
+    autoplaySpeed: 3000,
   };
-
 
 
 return (
@@ -74,13 +97,13 @@ Cheer Connections.</p>
       </section>
       
       <section className="OurVision">
-        <blockquote>"To be a community of
+        <p>"To be a community of
 inclusion and a circle of
 friendship that supports
 and enhances the lives of
 our loved ones with
 intellectual disabilities as
-well as the whole family."</blockquote>
+well as the whole family."</p>
       </section>
       
       <section className="ThreePillars">
@@ -159,7 +182,7 @@ intellectual disabilities.
 Caregivers and
 community supporters
 volunteer to help with this
-initiative.</p>
+initiative. </p>
         </div>
       </section>
       
@@ -182,6 +205,8 @@ initiative.</p>
     ></iframe>
   </section>
   <div className="contact-details">
+    <br></br><br></br>    <br></br><br></br>    <br></br>
+
     <div>
       <h3>Address:</h3>
       <p>8685 Rockglen Rd. Arkona ON, N0M 1B0</p>
@@ -197,14 +222,95 @@ initiative.</p>
   </div>
 </section>
 
-      <section className="Sponsors">
-        <h3>Our Sponsors</h3>
-        <div className="SponsorLogos">
-          {/* Add logos and thank-you notes for each sponsor */}
-        </div>
-      </section>
-    </main>
+
+<div class="hours-section">
+  <h3>Hours:</h3>
+  <div class="hours-columns">
+    <div class="column">
+      <h4>CHEER Group</h4>
+      <p>Monday: 8:00-4:00</p>
+      <p>Tuesday: 8:00-4:00</p>
+      <p>Wednesday: 10:00-4:00</p>
+      <p>Thursday: 8:00-4:00</p>
+      <p>Friday: 8:00-4:00</p>
+      <p>Saturday: CLOSED</p>
+      <p>Sunday: CLOSED</p>
+      <p>*outing times may differ*</p>
+    </div>
+  
+    <div class="column">
+      <h4>CHEER Works</h4>
+         
+      <p>Monday: CLOSED</p>
+      <p>Tuesday: CLOSED</p>
+      <p>Wednesday: 10:00-8:00</p>
+      <p>Thursday: 10:00-8:00</p>
+      <p>Friday: 10:00-8:00</p>
+      <p>Saturday: 8:00-8:00</p>
+      <p>Sunday: 8:00-8:00</p>
+      <p>*Hours may differ for long weekends*</p>
+      <p>*Store opens May 18th, 2024*</p>
+    </div>
+
+    <div class="column">
+      <h4>CHEER Connections</h4>
+      <p>Friday Summer Nights from 5:00-9:00 pm</p>
+
+   
+    </div>
   </div>
+</div>
+
+<section className="Sponsors">
+  <h3>Our Sponsors</h3>
+  <div className="SponsorLogos">
+
+<a href="https://www.facebook.com/algarva168/" target="_blank">
+  <img src="s11.png" alt="Sponsor 1 Logo"></img>
+</a>
+<a href="https://sunsetcommunityfoundation.ca/" target="_blank">
+  <img src="s22.png" alt="Sponsor 2 Logo"></img>
+</a>
+<a href="https://ontariocaregiver.ca/" target="_blank">
+  <img src="s33.png" alt="Sponsor 3 Logo"></img>
+</a>
+<a href="https://www.rockglen.com/" target="_blank">
+  <img src="s44.png" alt="Sponsor 4 Logo"></img>
+</a>
+
+  </div>
+</section>
+
+
+
+      
+    </main>
+
+
+  </div>
+
+
+
+<div className="App">
+      <h2>Submit Your Review</h2>
+      <form onSubmit={handleSubmit}>
+        <textarea
+          value={review}
+          onChange={(e) => setReview(e.target.value)}
+          placeholder="Your review"
+          required
+        ></textarea>
+        <input
+          type="text"
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+          placeholder="Your name"
+          required
+        />
+        <button type="submit">Submit Review</button>
+      </form>
+    </div>
+
 
   </>
 );

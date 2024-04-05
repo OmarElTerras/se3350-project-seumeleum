@@ -3,6 +3,7 @@ import Newsletter from './NewsletterSignup'; // Assuming this is the upload comp
 import Calendar from './Calendar'; // Assuming this is the calendar management component
 import UsersList from './UserActivation'; // Import the UsersList component
 import FormsManager from './formbuilder'; // Import the FormsManager component
+import Hours from './schedulecal'; // Import the FormsManager component
 import './AdminPage.css'; // Import your CSS file
 
 function AdminDashboard() {
@@ -19,6 +20,8 @@ function AdminDashboard() {
         return <UsersList />;
       case 'forms':
         return <FormsManager />;
+      case 'hours':
+          return <Hours />;
       default:
         return <Calendar />; // Default to Calendar if somehow an unknown state is set
     }
@@ -50,6 +53,13 @@ function AdminDashboard() {
           onClick={() => setActivePage('forms')}
         >
           Forms Manager
+        </button>
+
+        <button // New button for forms manager
+          className={activePage === 'hours' ? 'active' : ''} 
+          onClick={() => setActivePage('hours')}
+        >
+          Schedule Employees
         </button>
       </nav>
       {renderActivePage()}

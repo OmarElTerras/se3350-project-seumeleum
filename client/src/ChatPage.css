@@ -70,7 +70,8 @@ button {
     padding: 20px;
     display: flex;
     gap: 10px;
-    flex-direction: column-reverse;
+    flex-direction: column;
+    
 }
 
 .message-container {

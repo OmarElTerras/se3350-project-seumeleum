@@ -2,14 +2,43 @@ import React from 'react';
 import Slider from 'react-slick'; // Import the Slider component
 import './HomePage.css'; // Ensure this file is in your src directory
 import { useNavigate } from 'react-router-dom'; // Import useNavigate from 'react-router-dom'
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import 'slick-carousel/slick/slick.css'; 
 import 'slick-carousel/slick/slick-theme.css';
 
-function HomePage() {
+
+function HomePage({ isTextToSpeechEnabled }) {
   const navigate = useNavigate();
   const [review, setReview] = useState('');
   const [name, setName] = useState('');
+  const [reviews, setReviews] = useState([]); 
+
+
+  const speakText = (text) => {
+    if (isTextToSpeechEnabled) { // Check if TTS is enabled
+      const utterance = new SpeechSynthesisUtterance(text);
+      speechSynthesis.speak(utterance);
+    }
+  };
+
+  useEffect(() => {
+    // Fetch reviews when component mounts
+    const fetchReviews = async () => {
+      try {
+        const response = await fetch('http://localhost:3000/api/reviews');
+        if (!response.ok) {
+          throw new Error('Network response was not ok');
+        }
+        const data = await response.json();
+        setReviews(data); // Update the reviews state with fetched data
+      } catch (error) {
+        console.error("There was a problem with the fetch operation:", error);
+      }
+    };
+
+    fetchReviews();
+  }, []); // The empty array means this effect runs once on mount
+
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -52,8 +81,11 @@ function HomePage() {
 return (
 <>
 <div className="login-banner">
-  <button className="login-button-main" onClick={() => navigate('/emoji-login')}> 
-    <img src="./loginpic.png" alt="Login" className="login-icon"/>
+<button 
+          className="login-button-main" 
+          onClick={() => navigate('/emoji-login')}
+          onMouseEnter={() => isTextToSpeechEnabled && speakText('Login')} // Conditional based on isTextToSpeechEnabled
+        >      <img src="./loginpic.png" alt="Login" className="login-icon"/>
     LOGIN
   </button>
 </div>
@@ -279,6 +311,9 @@ initiative. </p>
 </a>
 
   </div>
+
+  <div classname="r"><h2>Reviews</h2></div>
+
 </section>
 
 
@@ -291,7 +326,17 @@ initiative. </p>
 
 
 
-<div className="App">
+  <div className="reviews-display">
+  {reviews.slice(0, 3).map((review, index) => (
+    <div key={index} className="review-card">
+      <p>{review.review}</p>
+      <p>- {review.name}</p>
+    </div>
+  ))}
+</div>
+<div className="App2">
+
+  
       <h2>Submit Your Review</h2>
       <form onSubmit={handleSubmit}>
         <textarea

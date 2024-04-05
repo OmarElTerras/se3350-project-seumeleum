@@ -98,8 +98,7 @@ return (
                             <audio controls src={msg.content} className="message audio-message" />
                         )}
                     </div>
-                ))}
-                <div ref={messagesEndRef} /> {/* Invisible div at the end of your messages */}
+                ))}<div ref={messagesEndRef} /> {/* Invisible div at the end of your messages */}
             </div>
             
             <div className="input-container">

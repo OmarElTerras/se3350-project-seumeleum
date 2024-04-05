@@ -19,7 +19,6 @@ function ClientPage() {
           console.log(data); // Log to see the structure
           const isClient = data[data.length-1]; // Assuming the server can send this structure
           if (isClient) {
-            console.log("SLAAAAYY");
             setUser({ name: data[0], emojiSequence: data[1], isClient }); // Assuming the first two elements are name and emojiSequence
           } else {
             navigate('/emoji-login');

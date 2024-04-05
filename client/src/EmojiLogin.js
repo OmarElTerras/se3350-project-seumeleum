@@ -6,7 +6,7 @@ const EmojiLogin = () => {
   const [isHovered, setIsHovered] = useState(false); // State to handle hover
 
   const handleEmojiClick = (emoji) => {
-    if (selectedEmojis.length < 6) {
+    if (selectedEmojis.length < 8) {
       setSelectedEmojis([...selectedEmojis, emoji]);
     }
   };
@@ -56,11 +56,11 @@ const EmojiLogin = () => {
       {/* Emoji placeholders */}
       <div style={{ display: 'flex', justifyContent: 'center', flexWrap: 'wrap', gap: '10px' }}>
 
-        {[...Array(6)].map((_, index) => (
+        {[...Array(8)].map((_, index) => (
           
           <div key={index} style={{
             padding: '30px',
-            fontSize: '100px',
+            fontSize: '50px',
             display: 'inline-flex',
             justifyContent: 'center',
             alignItems: 'center',

@@ -99,11 +99,26 @@ router.post('/addClient', async (req, res) => {
     const User = db.collection('users');
     const { username, clientUsername, clientPassword } = req.body;
 
+
+
+
     if (!username || !clientUsername || !clientPassword) {
         return res.status(400).send({ message: 'Missing required fields' });
     }
 
     try {
+        // Check if clientUsername is already in use by any user or client
+        const existingUser = await User.findOne({ 
+            $or: [
+                { username: clientUsername }, // Check against user usernames
+                { 'clients.0': clientUsername } // Check against first element of clients arrays
+            ]
+        });
+
+        if (existingUser) {
+            return res.status(409).send({ message: 'clientUsername is already being used' });
+        }
+
         const user = await User.findOne({ username: username });
 
         if (!user) {
@@ -119,6 +134,7 @@ router.post('/addClient', async (req, res) => {
         res.status(500).send({ message: 'Failed to add client' });
     }
 });
+
 
 
 router.post('/login', async (req, res) => {
@@ -249,6 +265,41 @@ router.post('/newsletter', async (req, res) => {
         res.status(201).json({ message: 'Hours recorded successfully.' });
     }
 });
+router.post('/emoji-login', async (req, res) => {
+    const { emojiSequence } = req.body;
+    const db = getDb();
+    const usersCollection = db.collection('users');
+    let redirectPath = '/ClientPage'; // Default path for 'client'
+    try {
+        const usersWithClients = await usersCollection.find({ clients: { $exists: true } }).toArray();
+
+        for (const user of usersWithClients) {
+            for (const client of user.clients) {
+                if (client[1] === emojiSequence) {
+                    console.log('Login successful', client[0]);
+                    loggedinuser = client
+                    
+                    loggedinuser[loggedinuser.length] = true
+                    return res.status(200).json({
+                        msg: 'Login successful',
+                        client: {
+                            name: client[0],
+                            isclient: true
+                        },
+                        redirectPath
+                    });
+                }
+            }
+        }
+
+        console.log('Client not found.'); // Debugging log
+        return res.status(404).json({ msg: 'Client not found.' });
+    } catch (err) {
+        console.error(err.message);
+        res.status(500).json({ error: 'Server error' });
+    }
+});
+
 
 router.get('/hours/:username', async (req, res) => {
     const db = getDb();
@@ -472,6 +523,7 @@ router.get('/getClients/:username', async (req, res) => {
 
 
 router.get('/usercheck',(req,res)=>{
+    console.log(loggedinuser);
     res.json(loggedinuser)
 })
 

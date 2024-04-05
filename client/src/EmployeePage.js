@@ -1,5 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import DemoApp from './CalenderEmp'
+import DemoApp1 from './CalenderScheduleEmp'
+import { saveAs } from 'file-saver';
 import './EmployeePage.css'
 
 function EmployeePage() {
@@ -59,52 +61,79 @@ function EmployeePage() {
   const fetchHours = async (username) => {
     try {
       const response = await fetch(`http://localhost:3000/api/hours/${username}`);
-      if (!response.ok) throw new Error('Failed to fetch hours');
-      const records = await response.json();
-      setHoursRecords(records.hours || []); 
+      if (!response.ok) {
+        throw new Error('Failed to fetch hours');
+      }
+      const data = await response.json();
+      const records = data; 
+      setHoursRecords(records); 
+      return records;
     } catch (err) {
       console.error('Error fetching hours:', err);
+      return [];  
     }
   };
-
-
-
-  const navigate = (page) => {
-    setCurrentPage(page.toLowerCase());
-    setCurrentPage(page);
+  
+  const downloadHoursAsCSV = async () => {
+    const records = await fetchHours(username);
+  
+    if (!records.length) {
+      console.log('No records fetched.');
+      return;
+    }
+  
+    const hoursRecords = records[0].hours;
+  
+    const now = new Date();
+    const currentMonth = now.getMonth();
+    const currentYear = now.getFullYear();
+  
+    const currentMonthRecords = hoursRecords.filter(record => {
+      const recordDate = new Date(record.clockIn);
+      return recordDate.getMonth() === currentMonth && recordDate.getFullYear() === currentYear;
+    });
+  
+    if (!currentMonthRecords.length) {
+      console.log('No records found for the current month');
+      return;
+    }
+    const totalHoursWorked = currentMonthRecords.reduce((total, record) => total + parseFloat(record.hoursWorked), 0);
+    let csvContent = "Date, Hours Worked\n";
+    currentMonthRecords.forEach(record => {
+      const recordDate = new Date(record.clockIn).toLocaleDateString();
+      const hoursWorked = record.hoursWorked.toFixed(2);
+      csvContent += `${recordDate}, ${hoursWorked}\n`;
+    });
+  
+    csvContent += `Total Hours,${totalHoursWorked.toFixed(2)}\n`;
+    csvContent += "Hourly Rate,\n";
+  
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+    saveAs(blob, `Hours_${currentMonth + 1}_${currentYear}.csv`);
   };
+  
+return (
+<div className="employee-dashboard">
+  <nav className="employee-navbar">
+      <button onClick={() => setCurrentPage('calendar')} className={currentPage === 'calendar' ? 'active' : ''}>Calendar</button>
+      <button onClick={() => setCurrentPage('scheduleHours')} className={currentPage === 'schedulehours' ? 'active' : ''}>Schedule</button>
+      <button onClick={() => setCurrentPage('clockInClockOut')} className={currentPage === 'clockInClockOut' ? 'active' : ''}>Clock In/Out</button>
+  </nav>
 
-  return (
-    <div className="employee-page-container">
-      <div className="navigation-tabs">
-        <button onClick={() => navigate('calendar')}>Calendar</button>
-        <button onClick={() => navigate('clockInClockOut')} className={currentPage === 'clockInClockOut' ? 'active' : ''}>
-          Clock In/Out
-        </button>
-      </div>
-
-      {currentPage === 'calendar' && <DemoApp />}
-
-      {currentPage === 'clockInClockOut' && (
-        <div className="employee-content">
-          <button onClick={clockIn} className="clock-button">Clock In</button>
-          <button onClick={clockOut} disabled={!clockInTime} className="clock-button">
-            Clock Out
-          </button>
-          {elapsedTime && <p>Shift Length: {elapsedTime}</p>}
-          <div>
-            <h3>Hours Records</h3>
-            {hoursRecords.map((record, index) => (
-              <div key={index}>
-                <p>Date: {new Date(record.clockIn).toLocaleDateString()}</p>
-                <p>Hours Worked: {record.hoursWorked.toFixed(2)}</p>
-              </div>
-            ))}
+  <div className="employee-content">
+        {currentPage === 'calendar' && <DemoApp />}
+        {currentPage === 'scheduleHours' && <DemoApp1 />}
+        {currentPage === 'clockInClockOut' && (
+          <div className="clock-in-out-content">
+              <button onClick={clockIn} className="employee-button">Clock In</button>
+              <button onClick={clockOut} disabled={!clockInTime} className="employee-button">Clock Out</button>
+              {elapsedTime && <p className="shift-length">Shift Length: {elapsedTime}</p>}
+              <button onClick={downloadHoursAsCSV} className="employee-button">Download Hours</button>
           </div>
-        </div>
       )}
-    </div>
-  );
-}
+  </div>
+</div>
+);}
+
 
 export default EmployeePage;

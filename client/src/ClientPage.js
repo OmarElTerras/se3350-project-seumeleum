@@ -4,10 +4,17 @@ import './ClientPage.css'; // Importing the CSS file for styling
 import GamesImage from './Games.jpg'; // Importing the Games image
 import ChatImage from './Chat.jpg'; // Importing the Chat image
 
-function ClientPage() {
+function ClientPage({ isTextToSpeechEnabled }) {
   const [user, setUser] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
   const navigate = useNavigate();
+
+  const speakText = (text) => {
+    if (isTextToSpeechEnabled) {
+      const utterance = new SpeechSynthesisUtterance(text);
+      speechSynthesis.speak(utterance);
+    }
+  };
 
   useEffect(() => {
     const fetchUserStatus = async () => {
@@ -46,13 +53,13 @@ function ClientPage() {
   return (
     <div className="container">
       <a href="/games">
-        <div className="square" id="games">
+        <div className="square" id="games"  onMouseEnter={() => speakText("Games")}>
           <h1>Games</h1>
           <img src={GamesImage} alt="Games" />
         </div>
       </a>
       <a href="/chat">
-        <div className="square" id="chat">
+        <div className="square" id="chat"  onMouseEnter={() => speakText("Chat Room")}>
           <h1>Chat</h1>
           <img src={ChatImage} alt="Chat" />
         </div>

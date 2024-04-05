@@ -43,10 +43,8 @@ function AddClient() {
 
 
   const handleEmojiClick = (emoji) => {
-    if (passwordEmojis.length==8) {
+    if (passwordEmojis.length<8) {
       setPasswordEmojis([...passwordEmojis, emoji]);
-    }else{
-        setSuccessMessage('Please Make the password 8 emojis');
     }
   };
 
@@ -54,11 +52,12 @@ function AddClient() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!clientUsername || passwordEmojis.length === 0) {
-        setSuccessMessage('Please fill all fields'); // You can also replace this with in-component messaging if preferred
+    const convertedPassword = convertEmojisToNumbers(passwordEmojis);
+
+    if (!clientUsername || passwordEmojis.length === 0 || passwordEmojis.length!=8) {
+        setSuccessMessage('Please fill all fields and Password must be 8 digits'); // You can also replace this with in-component messaging if preferred
       return;
     }
-    const convertedPassword = convertEmojisToNumbers(passwordEmojis);
 
     // Replace with your actual fetch request
     fetch('http://localhost:3000/api/addClient', {
@@ -82,17 +81,20 @@ function AddClient() {
       })
       .catch((error) => {
         console.error('Error adding client:', error);
-        setSuccessMessage('Failed to add client.'); // Update success message state to reflect failure
+        setSuccessMessage('Failed to add loved one.'); // Update success message state to reflect failure
       });
   };
-
+  
+  const handleEmojiDelete = () => {
+    setPasswordEmojis(passwordEmojis.slice(0, -1)); // Removes the last emoji from the array
+  };
   if (isLoading) return <p>Loading...</p>;
   if (!user) return <p>User not found</p>;
   // The rest of the component remains unchanged...
 
   return (
     <div className="formApp_container">
-    <h2>Add Client</h2>
+    <h2>Add Loved One</h2>
     <form onSubmit={handleSubmit} className="formApp_formGroup">
         <label className="formApp_label" htmlFor="clientUsername">Client Username:</label>
         <input
@@ -104,20 +106,28 @@ function AddClient() {
           id="clientUsername"
           required
         />
-         <label className="formApp_label" htmlFor="clientUsername">Password:</label>
-        <div>
-            {passwordEmojis.map((emoji, index) => (
-            <span key={index}>{emoji}</span>
-          ))}
-        </div>
+      <label className="formApp_label" htmlFor="password">Password:</label>
+      <div
+        className="formApp_input" // Using the same class for styling
+        id="password"
+        role="textbox" // This is important for accessibility reasons
+        aria-multiline="false" // Emoji password should be a single line
+        onInput={(e) => setPasswordEmojis([...e.currentTarget.textContent.trim()])}
+        style={{ display: 'inline-block', minWidth: '410px' , maxWidth:'410px', minHeight:"48px"}} // Ensures the div behaves like an input
+      >
+        {passwordEmojis.length>0 && (passwordEmojis)}
+        {!passwordEmojis.length>0 && ("Participant Login")}
+      </div>
         <div className="formApp_label">
           {Object.keys(emojiMap).map((emoji) => (
             <button type="button" className="formApp_button" key={emoji} onClick={() => handleEmojiClick(emoji)}>
               {emoji}
             </button>
+
           ))}
+        <button type="button" className="formApp_button" onClick={handleEmojiDelete}>Delete Last Emoji</button>
         </div>
-        <button type="submit" className="formApp_uploadButton">Add Client</button>
+        <button type="submit" className="formApp_uploadButton">Add Loved One</button>
       </form>
     {clients.length > 0 && (
       <div className="formApp_htmlContent">

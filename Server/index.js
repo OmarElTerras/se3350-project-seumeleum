@@ -226,13 +226,10 @@ router.post('/newsletter', async (req, res) => {
     const db = getDb();
     const { username, clockIn, clockOut } = req.body;
 
-    // First, verify that the user is an employee. This assumes you've already done this check during login and set appropriate flags/roles in your session or JWT.
     const user = await db.collection('users').findOne({ username });
-    console.log("Found user:", user);
     if (!user || !user.isemployee) {
         return res.status(403).json({ error: 'Access denied' });
     }
-    console.log("Found user:", user);
     const hoursWorked = (new Date(clockOut) - new Date(clockIn)) / 3600000;
     const hourRecord = {
         clockIn: new Date(clockIn),

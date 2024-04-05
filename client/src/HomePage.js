@@ -6,12 +6,20 @@ import { useState, useEffect } from 'react';
 import 'slick-carousel/slick/slick.css'; 
 import 'slick-carousel/slick/slick-theme.css';
 
-function HomePage() {
+
+function HomePage({ isTextToSpeechEnabled }) {
   const navigate = useNavigate();
   const [review, setReview] = useState('');
   const [name, setName] = useState('');
   const [reviews, setReviews] = useState([]); 
 
+
+  const speakText = (text) => {
+    if (isTextToSpeechEnabled) { // Check if TTS is enabled
+      const utterance = new SpeechSynthesisUtterance(text);
+      speechSynthesis.speak(utterance);
+    }
+  };
 
   useEffect(() => {
     // Fetch reviews when component mounts
@@ -73,8 +81,11 @@ function HomePage() {
 return (
 <>
 <div className="login-banner">
-  <button className="login-button-main" onClick={() => navigate('/emoji-login')}> 
-    <img src="./loginpic.png" alt="Login" className="login-icon"/>
+<button 
+          className="login-button-main" 
+          onClick={() => navigate('/emoji-login')}
+          onMouseEnter={() => isTextToSpeechEnabled && speakText('Login')} // Conditional based on isTextToSpeechEnabled
+        >      <img src="./loginpic.png" alt="Login" className="login-icon"/>
     LOGIN
   </button>
 </div>

@@ -3,97 +3,82 @@ import FullCalendar from '@fullcalendar/react';
 import dayGridPlugin from '@fullcalendar/daygrid';
 import timeGridPlugin from '@fullcalendar/timegrid';
 import interactionPlugin from '@fullcalendar/interaction';
-import Modal from './modal'; // Import the Modal component for adding events
-import EditEventModal from './EditEventModal'; // Import the EditEventModal component for editing/deleting events
-import './Calendar.css';
+import './pCalender.css';
 
 function DemoApp() {
   const [events, setEvents] = useState([]);
-  const [isModalOpen, setModalOpen] = useState(false);
-  const [isEditModalOpen, setEditModalOpen] = useState(false);
-  const [selectedEvent, setSelectedEvent] = useState(null);
-  
+  const [user, setUser] = useState(null);
+  const [message, setMessage] = useState(null);
 
-  const fetchEvents = async () => {
-    const response = await fetch('http://localhost:3000/api/events');
-    const fetchedEvents = await response.json();
-    setEvents(fetchedEvents);
-  };
-
+  // Fetch events
   useEffect(() => {
+    const fetchEvents = async () => {
+      const response = await fetch('http://localhost:3000/api/events');
+      const fetchedEvents = await response.json();
+      setEvents(fetchedEvents);
+    };
     fetchEvents();
   }, []);
 
-  const handleDateClick = (arg) => {
-    console.log(arg.dateStr)
-    setModalOpen({ date: arg.dateStr });
-  };
 
-  const closeModal = () => {
-    setModalOpen(false);
-    setEditModalOpen(false);
-    setSelectedEvent(null);
-  };
- /*
-  const saveEvent = async (title, start, end) => {
-    const newEvent = { title, start, end };
-    await addEventToDatabase(newEvent);
-    setEvents(currentEvents => [...currentEvents, newEvent]);
-    closeModal();
-  };
-/*
-  /*const addEventToDatabase = async (event) => {
-    const response = await fetch('http://localhost:3000/api/events', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(event),
-    });
-    const data = await response.json();
-    return data; // Assuming the backend returns the newly added event with an ID
-  };
-  */
 
-  /*const handleEventClick = (clickInfo) => {
-    setSelectedEvent({
-      id: clickInfo.event._def.extendedProps._id,
-      title: clickInfo.event.title,
-      start: clickInfo.event.startStr,
-      end: clickInfo.event.endStr,
-    });
-    setEditModalOpen(true);
-  };
 
-  const updateEventInDatabase = async (id, updatedEvent) => {
-    const response = await fetch(`http://localhost:3000/api/events/${id}`, {
+  // Fetch the logged-in user and their clients
+    const fetchUserAndClients = async () => {
+      const userResponse = await fetch('http://localhost:3000/api/usercheck');
+      const loggedinuser = await userResponse.json();
+      setUser(loggedinuser);
+    };
+    useEffect(() => {
+    fetchUserAndClients();
+  }, []);
+
+
+  // Function to handle the event sign up
+  const handleEventSignup = async (eventTitle, client) => {
+   
+    const newClientUsernames = user.clients.map(client => client[0]); // Adjust index if necessary
+    const clientsToAdd = events[events.findIndex(event => event.title === eventTitle)].attendees.filter(username => !events[events.findIndex(event => event.title === eventTitle)].attendees.includes(username));
+
+    // Check if there are new clients to add
+    if (clientsToAdd.length === 0) {
+      setMessage("All selected clients are already added to the event");
+      return;
+    }
+
+
+    const usernames = user.clients.map(client => client[0]);
+    const updatedEvent = {
+      title: eventTitle,
+      attendees: usernames,
+    };
+    
+
+
+    const response = await fetch(`http://localhost:3000/api/updateEvent/${eventTitle}`, {
       method: 'PUT',
-      headers: { 'Content-Type': 'application/json' },
+      headers: {
+        'Content-Type': 'application/json',
+      },
       body: JSON.stringify(updatedEvent),
     });
+    
+
+
+    if (response.ok) {
+      setMessage("The participants have been added to the event")
+      setEvents(events.map(ev => ev.title === eventTitle ? { ...ev, attendees: updatedEvent.attendees } : ev));
+    }
+    else{
+      setMessage("The participants are already added to the event")
+    }
   };
 
-  const updateEvent = async (id, title, start, end) => {
-    const updatedEvent = { title, start, end };
-    await updateEventInDatabase(id, updatedEvent);
-    fetchEvents()
-    closeModal();
-  };
 
-  const deleteEventInDatabase = async (event) => {
-    const { title, start, end } = event;
-    await fetch('http://localhost:3000/api/events', {
-        method: 'DELETE', // Using POST as a workaround
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ title, start, end }),
-    });
-};
 
-  const deleteEvent = async () => {
-    await deleteEventInDatabase(selectedEvent);
-    fetchEvents()
-    closeModal();
-  };*/
-
+  
   return (
+    <>
     <div className='my-calendar'>
       <FullCalendar
         plugins={[dayGridPlugin, timeGridPlugin, interactionPlugin]}
@@ -107,21 +92,29 @@ function DemoApp() {
         events={events}
         
       />
-      {isModalOpen && (
-        <Modal
-          isOpen={Boolean(isModalOpen)}
-          onClose={closeModal}
-          date={isModalOpen.date}
-        />
-      )}
-      {isEditModalOpen && selectedEvent && (
-        <EditEventModal
-          isOpen={Boolean(isEditModalOpen)}
-          onClose={closeModal}
-          event={selectedEvent}
-        />
-      )}
+
+
+
+      <div className="event-list">
+        <h2>Upcoming Events</h2>
+        <ul>
+  {events.map(event => (
+    <li key={event.title}>
+      {event.title} - {new Date(event.start).toLocaleString()} - {new Date(event.end).toLocaleString()}
+      <ul>
+        {event.attendees.map((attendee, index) => (
+          <li key={index}>{attendee}</li>
+        ))}
+      </ul>
+      <button onClick={() => handleEventSignup(event.title, user.client)}>Sign Up Clients</button>
+    </li>
+  ))}
+</ul>
+      </div>
+      {message}
     </div>
+
+    </>
   );
 }
 

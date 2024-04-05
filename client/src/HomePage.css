@@ -74,7 +74,7 @@
 
 }
 
-.home-button-header, .login-button-header, .signup-button-header, .donate-button-header {
+.home-button-header, .login-button-header, .signup-button-header, .donate-button-header, .toggle-tts-button {
     padding: 10px 20px;
     font-size: 1.1rem;
     cursor: pointer;
@@ -83,12 +83,12 @@
     transition: background-color 0.3s ease; /* Smooth transition for hover */
 }
 
-.home-button-header, .login-button-header, .signup-button-header {
+.home-button-header, .login-button-header, .signup-button-header, .toggle-tts-button {
     background-color: #6a5870; /* Background color */
     color: #f4ecdc; /* Text color */
 }
 
-.home-button-header:hover, .login-button-header:hover, .signup-button-header:hover {
+.home-button-header:hover, .login-button-header:hover, .signup-button-header:hover, .toggle-tts-button:hover {
     background-color: var(--button-donate); /* Hover color to match Donate button */
     color: #f4ecdc; /* Change text color on hover for better visibility */
 }
@@ -124,7 +124,7 @@
     /* Add other styling as needed to make it consistent with your design */
   }
 
-  .home-button-header, .login-button-header, .signup-button-header, .donate-button-header {
+  .home-button-header, .login-button-header, .signup-button-header, .donate-button-header, .toggle-tts-button {
     border-radius: 5px; /* Rounded corners */
     box-shadow: 0 0.5px 1px rgba(0, 0, 0, 0.2); /* Shadow effect */
     /* ... other styling rules */

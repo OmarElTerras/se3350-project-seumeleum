@@ -43,7 +43,9 @@ function AdminDashboard() {
     }}else if (user.isAdmin==false) {
       // User data not available or deactivated
       return <p>Please refer to a different page.</p>;
-    }}
+    }else{return <p>Please refer to a different page.</p>;}}else{
+      return <p>Please refer to a different page.</p>;
+    }
   };
 
 

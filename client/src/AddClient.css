@@ -9,7 +9,7 @@
     font-family: 'Montserrat', sans-serif;
 }
 
-.formApp_formGroup {
+.formGroup {
     margin-bottom: 20px;
     background-color: white;
     box-shadow: none;
@@ -26,7 +26,7 @@
 /* Adjusted for text input to ensure consistency */
 .formApp_input {
     display: block;
-    width: 100%; /* Ensures input field stretches to container width */
+    width: 410px; /* Ensures input field stretches to container width */
     padding: 10px;
     background-color: #f2f2f2;
     border: 1px solid #ccc; /* Added to give the input field a defined border */

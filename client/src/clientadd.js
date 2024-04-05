@@ -71,18 +71,25 @@ function AddClient() {
         clientPassword: convertedPassword,
       }),
     })
-      .then((response) => response.json())
-      .then((data) => {
-        setSuccessMessage('Client added successfully'); // Update success message state
-        fetchClients(user.username); // Refresh client list
-        // Optional: Clear the form fields
-        setClientUsername('');
-        setPasswordEmojis([]);
-      })
-      .catch((error) => {
-        console.error('Error adding client:', error);
-        setSuccessMessage('Failed to add loved one.'); // Update success message state to reflect failure
-      });
+    .then((response) => {
+      if (!response.ok) {
+        // Handle HTTP-level errors
+        return response.json().then((data) => Promise.reject(data.message));
+      }
+      return response.json();
+    })
+    .then((data) => {
+      setSuccessMessage('Client added successfully'); // Update success message state
+      fetchClients(user.username); // Refresh client list
+      // Optional: Clear the form fields
+      setClientUsername('');
+      setPasswordEmojis([]);
+    })
+    .catch((errorMessage) => {
+      console.error('Error adding client:', errorMessage);
+      setSuccessMessage(errorMessage); // Use the errorMessage from the server
+    });
+    
   };
   
   const handleEmojiDelete = () => {
@@ -95,7 +102,6 @@ function AddClient() {
   return (
     <div className="formApp_container">
     <h2>Add Loved One</h2>
-    <form onSubmit={handleSubmit} className="formApp_formGroup">
         <label className="formApp_label" htmlFor="clientUsername">Client Username:</label>
         <input
           className="formApp_input"
@@ -127,8 +133,7 @@ function AddClient() {
           ))}
         <button type="button" className="formApp_button" onClick={handleEmojiDelete}>Delete Last Emoji</button>
         </div>
-        <button type="submit" className="formApp_uploadButton">Add Loved One</button>
-      </form>
+        <button type="submit" className="formApp_uploadButton" onClick={handleSubmit}>Add Loved One</button>
     {clients.length > 0 && (
       <div className="formApp_htmlContent">
         <h3>Loved Ones:</h3>

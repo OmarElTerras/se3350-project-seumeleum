@@ -4,6 +4,8 @@ import Calendar from './Calendar'; // Assuming this is the calendar management c
 import UsersList from './UserActivation'; // Import the UsersList component
 import FormsManager from './formbuilder'; // Import the FormsManager component
 import Hours from './schedulecal'; // Import the FormsManager component
+import Reviews from './Reviews'; 
+
 import './AdminPage.css'; // Import your CSS file
 
 function AdminDashboard() {
@@ -22,6 +24,8 @@ function AdminDashboard() {
         return <FormsManager />;
       case 'hours':
           return <Hours />;
+      case 'reviews':
+          return <Reviews />;
       default:
         return <Calendar />; // Default to Calendar if somehow an unknown state is set
     }
@@ -60,6 +64,13 @@ function AdminDashboard() {
           onClick={() => setActivePage('hours')}
         >
           Schedule Employees
+        </button>
+
+        <button 
+          className={activePage === 'reviews' ? 'active' : ''} 
+          onClick={() => setActivePage('reviews')}
+        >
+          Manage Reviews
         </button>
       </nav>
       {renderActivePage()}

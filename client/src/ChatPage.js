@@ -1,10 +1,9 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import "./ChatPage.css";
-
-// Assuming useRecorder is defined in a separate file and imported here
-// If not, make sure to include its definition above this component
 import useRecorder  from './useRecorder';
+import sendLogo from './send-icon.png';
+import recordLogo from './recordLogo.png';
 
 const ChatPage = () => {
     const [message, setMessage] = useState('');
@@ -138,12 +137,14 @@ const fetchMessages = async () => {
                     disabled={isRecording} // Optionally disable input during recording
                 />
                 <button onClick={sendMessage} className="send-button">
-                    Send
+                    <img src={sendLogo} alt="Logo" className="button-logo" /> Send
                 </button>
                 {isRecording ? (
-                    <button onClick={toggleRecording} className="record-button">Stop Recording</button>
+                    <button onClick={toggleRecording} className="record-button">
+                        <img src={recordLogo} alt="Logo" className="button-logo" />Stop Recording</button>
                 ) : (
-                    <button onClick={toggleRecording} className="record-button">Record Voice</button>
+                    <button onClick={toggleRecording} className="record-button">
+                        <img src={recordLogo} alt="Logo" className="button-logo" />Record Voice</button>
                 )}
             </div>
         </div>

@@ -26,10 +26,10 @@ const GamesPage = () => {
     };
 
     const gameImages = [
-        { game: 'uno', image: require('./uno.png') },
-        { game: 'connect4', image: require('./connect4.png') },
-        { game: 'coloring', image: require('./coloring.jpg') },
-        { game: 'matching', image: require('./m.png') },
+        { game: 'Uno', image: require('./uno.png') },
+        { game: 'Connect 4', image: require('./connect4.png') },
+        { game: 'Coloring', image: require('./coloring.jpg') },
+        { game: 'Matching', image: require('./m.png') },
     ];
 
     return (

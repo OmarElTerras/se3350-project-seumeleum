@@ -70,41 +70,29 @@ function EmployeePage() {
 
 
   const navigate = (page) => {
-    setCurrentPage(page.toLowerCase());
     setCurrentPage(page);
   };
 
-  return (
-    <div className="employee-page-container">
-      <div className="navigation-tabs">
-        <button onClick={() => navigate('calendar')}>Calendar</button>
-        <button onClick={() => navigate('clockInClockOut')} className={currentPage === 'clockInClockOut' ? 'active' : ''}>
-          Clock In/Out
-        </button>
-      </div>
+return (
+<div className="employee-dashboard">
+  <nav className="employee-navbar">
+      <button onClick={() => setCurrentPage('calendar')} className={currentPage === 'calendar' ? 'active' : ''}>Calendar</button>
+      <button onClick={() => setCurrentPage('clockInClockOut')} className={currentPage === 'clockInClockOut' ? 'active' : ''}>Clock In/Out</button>
+  </nav>
 
-      {currentPage === 'calendar' && <DemoApp />}
+  <div className="employee-content">
+        {currentPage === 'calendar' && <DemoApp />}
 
-      {currentPage === 'clockInClockOut' && (
-        <div className="employee-content">
-          <button onClick={clockIn} className="clock-button">Clock In</button>
-          <button onClick={clockOut} disabled={!clockInTime} className="clock-button">
-            Clock Out
-          </button>
-          {elapsedTime && <p>Shift Length: {elapsedTime}</p>}
-          <div>
-            <h3>Hours Records</h3>
-            {hoursRecords.map((record, index) => (
-              <div key={index}>
-                <p>Date: {new Date(record.clockIn).toLocaleDateString()}</p>
-                <p>Hours Worked: {record.hoursWorked.toFixed(2)}</p>
-              </div>
-            ))}
+        {currentPage === 'clockInClockOut' && (
+          <div className="clock-in-out-content">
+              <button onClick={clockIn} className="employee-button">Clock In</button>
+              <button onClick={clockOut} disabled={!clockInTime} className="employee-button">Clock Out</button>
+              {elapsedTime && <p className="shift-length">Shift Length: {elapsedTime}</p>}
           </div>
-        </div>
       )}
-    </div>
-  );
-}
+  </div>
+</div>
+);}
+
 
 export default EmployeePage;
